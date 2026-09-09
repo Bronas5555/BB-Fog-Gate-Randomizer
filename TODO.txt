@@ -5,10 +5,3 @@ Lecture Building add warp OBJs (Processed)
 Integrate Snatcher Warps. Needs Blood Starved beast Dead, but becomes unavailable after killing Rom
 
 MPG Hypogean Goal Cave to Darkbeast Paarl, towards Darkbeast Paarl Warp doesn't work
-
-Laurence test behavior, if skull is obtained before pendant
-
-Check Vixar Amelias Attack IDs, semms to also scale some other 
-(Darkbeast Paarl, Snake Ball (maybe Shadows of Yharnam?), Failed evil god, Idiot Spider, Silver Beast?, Evil God, 
-
-Implement Hunter Chief Emblem
