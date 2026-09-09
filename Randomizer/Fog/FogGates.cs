@@ -197,11 +197,7 @@ public static class FogGates
             MPGBeforeOldYharnamLanternTowardsCathedralWard, 
             MPGBeforeSacrificalConnectionChurchCathedralWard, 
             MPGInfrontHemwickCharnelLaneCathedralWard]);
-        /*VicarAmeliaEntrance.SetupWalkNeighbours([
-            CathedralWardMPGToCathedralWard,
-            MPGBeforeOldYharnamLanternTowardsCathedralWard,
-            MPGBeforeSacrificalConnectionChurchCathedralWard,
-            MPGInfrontHemwickCharnelLaneCathedralWard]);*/
+        VicarAmeliaEntrance.SetupWalkNeighbours([]); //Door can't be opened from wrong side
         MPGBeforeOldYharnamLanternTowardsCathedralWard.SetupWalkNeighbours([]); //There's the contraption, which can only be activated from the other side.
         MPGBeforeSacrificalConnectionChurchCathedralWard.SetupWalkNeighbours([
             VicarAmeliaEntrance,
@@ -365,7 +361,7 @@ public static class FogGates
         LivingFailiuresEntrance.SetupWalkNeighbours([MPGAfterLudwigResearchHall]); //TODO: Check if actually doable, rotating stairs
         
         OrphanofKosArenaEntrance.SetupWalkNeighbours([]);
-        OrphanofKosEntrance.SetupWalkNeighbours([]); //Can't access Lady Maria without her beig dead, so no connection
+        OrphanofKosEntrance.SetupWalkNeighbours([]); //Can't access Lady Maria without her being dead, so no connection
         
     }
 }
