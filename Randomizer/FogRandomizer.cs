@@ -29,7 +29,7 @@ public class FogRandomizer
     {
          Generate(null);
          
-         FogGates.GateAfterIosefkasClinicToClinic.Link(FogGates.WitchOfHemwickArenaEntrance);
+         //FogGates.GateAfterIosefkasClinicToClinic.Link(FogGates.WitchOfHemwickArenaEntrance);
          
          return _unusedGates.Count;
     }
