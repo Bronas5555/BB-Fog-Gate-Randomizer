@@ -26,7 +26,13 @@ public class Bosses
                 new ParamBoss(210020, [new NumberSpan(210000, 210066)], "Witch of Hemwick 1", 1200, 5); //Eye Collector
         public static readonly ParamBoss WitchofHemwick2 =
                 new ParamBoss(210025, [new NumberSpan(210000, 210066)], "Witch of hemwick 2", 1200, 5); //Eye Collector for Old Castles
-
+        public static readonly ParamBoss WitchOfHemwickAdd1 = 
+                new ParamBoss(210000, [new NumberSpan(205000, 205026)], "Witch of Hemwick Add 1", 110, 5); //Eye Collector (Prison Granny) Sacrifice
+        public static readonly ParamBoss WitchOfHemwickAdd2 = 
+                new ParamBoss(210005, [new NumberSpan(205000, 205026)], "Witch of Hemwick Add 2", 110, 5); //Eye Collector (Jailer Granny) First Sacrifice
+        public static readonly ParamBoss WitchOfHemwickAdd3 = 
+                new ParamBoss(210030, [new NumberSpan(205000, 205026)], "Witch of Hemwick Add 3", 110, 5); //Eye Collector (Jailer Granny) Cathedral Ward D
+        
         public static readonly ParamBoss VicarAmelia = new ParamBoss(502000,
                 [new NumberSpan(3332, 3338), new NumberSpan(502000, 502140)], "Vicar Amelia", 2500, 6); //Saint Beast Catherdal A
 

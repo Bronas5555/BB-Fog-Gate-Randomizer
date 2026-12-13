@@ -22,6 +22,7 @@ public class DarkScript3
 
     private static async Task BatchDecompileLinux(string sourceFolder, string outputFolder)
     {
+        Console.WriteLine("Started Decompiling");
         ProcessStartInfo psi = LinuxSetupProcessStartInfoWithoutEnviromentVariables();
         
         string args = $"{DarkScriptExe} " +
@@ -36,10 +37,11 @@ public class DarkScript3
 
         Process darkScript3Process = new Process();
         darkScript3Process.StartInfo = psi;
-
+        Console.WriteLine("Starting wine");
         darkScript3Process.Start();
         
         await darkScript3Process.WaitForExitAsync();
+        Console.WriteLine("Wine finished");
         
         Console.WriteLine(psi.FileName + " " + psi.Arguments);
     }
@@ -112,6 +114,7 @@ public class DarkScript3
         
         //TODO: Let user choose wineprefix
         psi.Environment.Add("WINEPREFIX", _winePrefixPath);
+        Console.WriteLine(_winePrefixPath);
 
         return psi;
     }

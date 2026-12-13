@@ -11,8 +11,8 @@ public static class FogGates
     //Fog Gate to Gherman isn't randomized
     
     //m22_00_00_00 Hemwick Charnel Lane (7)
-    public static FogGate WitchOfHemwickArenaEntrance = new FogGate("Witch of Hemwick Arena Entrance", 2270000, 2271800, [], [Requirements.WitchOfHemwickDefeated], Maps.HemwickCharnelLane, WarpEventType.FogGateEventFlag, 12201800, [Bosses.WitchofHemwick1, Bosses.WitchofHemwick2]);
-    public static FogGate WitchOfHemwickArenaExit = new FogGate("Witch of Hemwick Arena Exit", 2270001, 2271801, [], [Requirements.WitchOfHemwickDefeated], Maps.HemwickCharnelLane, WarpEventType.FogGateEventFlag, 12201800,  [Bosses.WitchofHemwick1, Bosses.WitchofHemwick2]);
+    public static FogGate WitchOfHemwickArenaEntrance = new FogGate("Witch of Hemwick Arena Entrance", 2270000, 2271800, [], [Requirements.WitchOfHemwickDefeated], Maps.HemwickCharnelLane, WarpEventType.FogGateEventFlag, 12201800, [Bosses.WitchofHemwick1, Bosses.WitchofHemwick2, Bosses.WitchOfHemwickAdd1, Bosses.WitchOfHemwickAdd2, Bosses.WitchOfHemwickAdd3]);
+    public static FogGate WitchOfHemwickArenaExit = new FogGate("Witch of Hemwick Arena Exit", 2270001, 2271801, [], [Requirements.WitchOfHemwickDefeated], Maps.HemwickCharnelLane, WarpEventType.FogGateEventFlag, 12201800,  [Bosses.WitchofHemwick1, Bosses.WitchofHemwick2, Bosses.WitchOfHemwickAdd1, Bosses.WitchOfHemwickAdd2, Bosses.WitchOfHemwickAdd3]);
     public static FogGate WitchOfHemwickEntrance = new FogGate("Witch of Hemwick Entrance", 2270002, 2201800, [], [Requirements.TonsilStoneObtained], Maps.HemwickCharnelLane);
     public static FogGate WitchOfHemwickExit = new FogGate("Witch of Hemwick Exit", 2270003, 2201801, [], [], Maps.HemwickCharnelLane);
     public static FogGate WarpToCastleCainhurst = 
