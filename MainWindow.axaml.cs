@@ -18,11 +18,11 @@ public partial class MainWindow : Window
         InitializeComponent();
 
         //FogGates.SetupWalkNeighbours();
-        Console.WriteLine("All Gates: " + GatePresets.AllFogGates.Count);
         
         //RandomizerBenchmark.StartBenchmark();
         
-        FolderStructure.EnsureFolderStructure();
+        FolderStructure.EnsureAppEnvironment();
         DarkScript3.LoadWinePrefixPath();
+        
     }
 }

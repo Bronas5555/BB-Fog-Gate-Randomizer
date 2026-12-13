@@ -153,7 +153,7 @@ public partial class RandomizerControllBar : UserControl
 
     private void RandomizeButton_Click(object? sender, RoutedEventArgs e)
     {
-        FolderStructure.EnsureFolderStructure();
+        FolderStructure.EnsureAppEnvironment();
         if (!FolderStructure.HasDarkScriptBinary) return;
         
         if (!ValidateSeedInput())
