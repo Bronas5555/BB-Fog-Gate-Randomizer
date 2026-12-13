@@ -9,9 +9,9 @@ public class ParamBoss
     public List<NumberSpan> NpcAttackIds;
     public string Name;
     public int Hp;
-    public int ScalingTier;
+    public float ScalingTier;
     
-    public ParamBoss(int npcId, List<NumberSpan> npcAttackIds, string name, int hp, int scalingTier)
+    public ParamBoss(int npcId, List<NumberSpan> npcAttackIds, string name, int hp, float scalingTier)
     {
         NpcId = npcId;
         NpcAttackIds = npcAttackIds;

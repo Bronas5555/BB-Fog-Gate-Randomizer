@@ -137,13 +137,13 @@ public class GameScaler
     {
         //How far along in tree we are (0 - 1)
         float percentage = (float)depth / maxDepth;
-        float treeTier = percentage * 25f;
+        float treeTier = percentage * 10.459f; //(Max Boss Scaling Tier)
 
         float multiplier = treeTier / boss.ScalingTier;
         
-        int newHp = (int)(Math.Round(boss.Hp * multiplier) / 2f);
+        int newHp = (int)Math.Round(boss.Hp * multiplier);
         newHp = Math.Max(1, newHp);
-        Console.WriteLine($"Writing Boss Hp: {boss.Name} ({depth}): {boss.Hp} | {newHp} ({treeTier}, {multiplier})");
+        Console.WriteLine($"Writing Boss Hp: {boss.Name} ({depth}): {boss.Hp} | {newHp} ({treeTier}, {boss.ScalingTier})");
         return (int)Math.Round(newHp * _difficultyModifier);
     }
     
