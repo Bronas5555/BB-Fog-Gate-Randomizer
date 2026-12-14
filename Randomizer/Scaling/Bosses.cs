@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using System.Runtime.InteropServices.JavaScript;
 using BB_Fog_Gate_Randomizer.Util;
 
 namespace BB_Fog_Gate_Randomizer.Randomizer.Scaling;
