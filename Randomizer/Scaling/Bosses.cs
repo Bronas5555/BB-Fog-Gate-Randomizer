@@ -2,7 +2,7 @@ using BB_Fog_Gate_Randomizer.Util;
 
 namespace BB_Fog_Gate_Randomizer.Randomizer.Scaling;
 
-public class Bosses
+public static class Bosses
 {
 
         public static readonly ParamBoss Gascoigne1 =
@@ -10,10 +10,10 @@ public class Bosses
         public static readonly ParamBoss Gascoigne2 =
                 new ParamBoss(272000, [new NumberSpan(272000, 272024)], "Father Gascoigne Beast", 1440, 1.089f);
 
-        public static readonly ParamBoss ClericBeast1 = new ParamBoss(500000,
-                [new NumberSpan(3314, 3319), new NumberSpan(500100, 500800)], "Cleric Beast", 2700, 2.117f); //Parishioner
-        public static readonly ParamBoss ClericBeast2 = new ParamBoss(500241,
-                [new NumberSpan(3314, 3319), new NumberSpan(500100, 500800)], "Cleric Beast 2", 2700, 2.117f); //Parishioner
+        public static readonly ParamBoss ClericBeast1 = 
+                new ParamBoss(500000, [new NumberSpan(3314, 3319), new NumberSpan(500100, 500800)], "Cleric Beast", 2700, 2.117f); //Parishioner
+        public static readonly ParamBoss ClericBeast2 = 
+                new ParamBoss(500241, [new NumberSpan(3314, 3319), new NumberSpan(500100, 500800)], "Cleric Beast 2", 2700, 2.117f); //Parishioner
 
         public static readonly ParamBoss BloodStarvedBeast1 =
                 new ParamBoss(209000, [new NumberSpan(209000, 209200)], "Blood Starved Beast 1", 2000, 2.362f); //Bloodthirsty Beast Ruins
@@ -37,14 +37,12 @@ public class Bosses
         public static readonly ParamBoss MartyLogarius =
                 new ParamBoss(232000, [new NumberSpan(230000, 230095)], "Martyr Logarius", 1600, 5.139f); //King's Death Old Castle
 
-        public static readonly ParamBoss ShadowOfYharnam1 = new ParamBoss(212700, [new NumberSpan(212000, 212555)],
-                "Shadow of Yharnam (Sword)", 1425, 1.396f); //Dark Brigade
-
-        public static readonly ParamBoss ShadowOfYharnam2 = new ParamBoss(212710, [new NumberSpan(212000, 212555)],
-                "Shadow of Yharnam (Candle)", 900, 1.396f); 
-
-        public static readonly ParamBoss ShadowOfYharnam3 = new ParamBoss(212720, [new NumberSpan(212000, 212555)],
-                "Shadow of Yharnam (Hammer)", 800, 1.396f);
+        public static readonly ParamBoss ShadowOfYharnam1 = 
+                new ParamBoss(212700, [new NumberSpan(212000, 212555)], "Shadow of Yharnam (Sword)", 1425, 1.396f); //Dark Brigade
+        public static readonly ParamBoss ShadowOfYharnam2 = 
+                new ParamBoss(212710, [new NumberSpan(212000, 212555)], "Shadow of Yharnam (Candle)", 900, 1.396f); 
+        public static readonly ParamBoss ShadowOfYharnam3 = 
+                new ParamBoss(212720, [new NumberSpan(212000, 212555)], "Shadow of Yharnam (Hammer)", 800, 1.396f);
 
         public static readonly ParamBoss TheOneReborne1 =
                 new ParamBoss(507000, [new NumberSpan(507000, 507670)], "The One Reborne 1", 1800, 7.152f); //The Failed evil god
@@ -56,9 +54,8 @@ public class Bosses
         public static readonly ParamBoss DarkbeastPaarl =
                 new ParamBoss(508000, [new NumberSpan(508000, 508730)], "Darkbeast Paarl", 1800, 2.789f); //torm Beast (Bone) First Sacrifice
 
-        public static readonly ParamBoss RomVacuousSpider = new ParamBoss(510000,
-                [new NumberSpan(3351, 3352), new NumberSpan(140000, 140090), new NumberSpan(510000, 510090)],
-                "Rom, the Vacuous Spider", 1000, 2.798f); //Idiot Spider University
+        public static readonly ParamBoss RomVacuousSpider = 
+                new ParamBoss(510000, [new NumberSpan(3351, 3352), new NumberSpan(140000, 140090), new NumberSpan(510000, 510090)], "Rom, the Vacuous Spider", 1000, 2.798f); //Idiot Spider University
 
         public static readonly ParamBoss Amygdala1 =
                 new ParamBoss(512000, [new NumberSpan(512000, 514320)], "Amygdala 1", 2200, 4.169f); //Evil God Fallen Angel ver hometown
@@ -128,19 +125,19 @@ public class Bosses
         public static readonly ParamBoss LadyMaria2 =
                 new ParamBoss(452001, [new NumberSpan(452000, 452725)], "Lady Maria 2", 1800, 8.808f); //Female Hunter
 
-        public static readonly ParamBoss Ludwig1 = new ParamBoss(451000,
-                [new NumberSpan(3360, 3363), new NumberSpan(451100, 451610)], "Ludwig, the Accursed", 2400, 7.088f); //Ludwig
-        public static readonly ParamBoss Ludwig2 = new ParamBoss(451001,
-                [new NumberSpan(3360, 3363), new NumberSpan(451100, 451610)], "Ludwig, the Holy Blade", 2400, 7.088f); //Ludwig
+        public static readonly ParamBoss Ludwig1 = 
+                new ParamBoss(451000, [new NumberSpan(3360, 3363), new NumberSpan(451100, 451610)], "Ludwig, the Accursed", 2400, 7.088f); //Ludwig
+        public static readonly ParamBoss Ludwig2 = 
+                new ParamBoss(451001, [new NumberSpan(3360, 3363), new NumberSpan(451100, 451610)], "Ludwig, the Holy Blade", 2400, 7.088f); //Ludwig
 
         public static readonly ParamBoss OrphanOfKos =
                 new ParamBoss(454000, [new NumberSpan(453000, 454500)], "Orphan of Kos", 2200, 14.965f); //Final Boss
         
         //Mandatory Enemies
         public static readonly ParamBoss OrphanageKeyBrainSucker1 = new ParamBoss(106020, [new NumberSpan(-1, -1)],
-                "Brain Sucker 1 (Drops Orphanage Key)", 105, 1.361f);
+                "Brain Sucker 1 (Drops Orphanage Key)", 105, 5.54f);
         public static readonly ParamBoss OrphanageKeyBrainSucker2 = new ParamBoss(106021, [new NumberSpan(-1, -1)],
-                "Brain Sucker 2 (Drops Orphanage Key)", 130, 1.361f);
+                "Brain Sucker 2 (Drops Orphanage Key)", 130, 5.54f);
 
 
 }

@@ -169,7 +169,7 @@ public static class FogGates
     //m35_00_00_00 Research Hall (6)
     public static FogGate MPGAfterLudwigLudwig = new FogGate("MPG after Ludwig, towards Ludwig", 3500997, 3501990, Maps.ResearchHall);
     public static FogGate MPGAfterLudwigResearchHall = new FogGate("MPG after Ludwig, towards Research Hall", 3500998, 3501991, [Requirements.EyePendant], [], Maps.ResearchHall);
-    public static FogGate LadyMariaArenaEntrance = new FogGate("Lady Maria Arena Entrance", 3500996, 3501801, Maps.ResearchHall, WarpEventType.FogGateEventFlag, 13501800, [Bosses.LadyMaria1, Bosses.LadyMaria2]);
+    public static FogGate LadyMariaArenaEntrance = new FogGate("Lady Maria Arena Entrance", 3500996, 3501803, Maps.ResearchHall, WarpEventType.FogGateEventFlag, 13501800, [Bosses.LadyMaria1, Bosses.LadyMaria2]);
     public static FogGate LadyMariaEntrance = new FogGate("Lady Maria Entrance", 3500995, 3501800, Maps.ResearchHall);
     public static FogGate LivingFailiuresArenaEntrance = new FogGate("Living Failiures Arena Entrance", 3500994, 3501811, Maps.ResearchHall, WarpEventType.FogGateEventFlag, 13501850, [Bosses.LivingFailures]);
     public static FogGate LivingFailiuresEntrance = new FogGate("Living Failiures Entrance", 3500993, 3501810, [Requirements.EyePendant], [], Maps.ResearchHall);
