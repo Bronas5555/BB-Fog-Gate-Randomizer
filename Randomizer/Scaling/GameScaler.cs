@@ -95,10 +95,10 @@ public class GameScaler
         foreach (var row in npcAttackParams.Rows)
         {
             //For each row, loop over the bosses id Ranges
-            foreach (var numberSpam in boss.NpcAttackIds)
+            foreach (var numberSpan in boss.NpcAttackIds)
             {
                 //Check if current row is for the current Boss
-                if (numberSpam.isInsideIncludeBounds(row.ID))
+                if (numberSpan.isInsideIncludeBounds(row.ID))
                 {
                     //Getting the Attacks default damage values
                     ushort atkPhys = (ushort)row["atkPhys"].Value;
@@ -125,9 +125,10 @@ public class GameScaler
                     row["atkFire"].Value = (ushort)atkFireScaled;
                     row["atkThun"].Value = (ushort)atkThunScaled;
                     
-                    Console.WriteLine($"Scaled Attack {row.Name}: " +
+                    /*Console.WriteLine($"Scaled Attack {row.Name}: " +
                                       $"{atkPhys}, {atkMag}, {atkFire}, {atkThun} --> " +
                                       $"{atkPhysScaled}, {atkMagScaled}, {atkFireScaled}, {atkThunScaled} ({multiplier})");
+                    */
                 }
             }
         }
@@ -135,15 +136,18 @@ public class GameScaler
 
     private int GetScaledBossHp(ParamBoss boss, int depth)
     {
+        
         //How far along in tree we are (0 - 1)
         float percentage = (float)depth / maxDepth;
-        float treeTier = percentage * 10.459f; //(Max Boss Scaling Tier)
+        //Scale with S-curve function
+        float scaledPercentage = (float)(1.0 / (1 + Math.Pow(Math.E, -10 * (percentage - 0.5))));
+        float treeTier = scaledPercentage * 21.964f;
 
         float multiplier = treeTier / boss.ScalingTier;
         
         int newHp = (int)Math.Round(boss.Hp * multiplier);
         newHp = Math.Max(1, newHp);
-        Console.WriteLine($"Writing Boss Hp: {boss.Name} ({depth}): {boss.Hp} | {newHp} ({treeTier}, {boss.ScalingTier})");
+        Console.WriteLine($"Writing Boss Hp: {boss.Name} Depth: ({depth} / {maxDepth}) HP: ({boss.Hp} | {newHp})({multiplier}) Tier: ({treeTier}, {boss.ScalingTier})");
         return (int)Math.Round(newHp * _difficultyModifier);
     }
     

@@ -77,11 +77,11 @@ public static class FogGates
     public static FogGate EbrietasaArenaEntrance = new FogGate("Ebrietas Arena Entrance", 2420995, 2421801, Maps.UpperCathedralWard, WarpEventType.FogGateEventFlag, 12421800, [Bosses.Ebrietas]);
     public static FogGate EbrietasaEntrance = new FogGate("Ebrietas Entrance", 2420994, 2421800, Maps.UpperCathedralWard);
     public static FogGate CelestialEmissaryArenaEntrance = 
-        new FogGate("Celestial Emissary Arena Entrance", 2420993, 2421702, Maps.UpperCathedralWard, WarpEventType.FogGateEventFlag, 12421700, [Bosses.CelestialEmissary1, Bosses.CelestialEmissary2, Bosses.CelestialEmissary3, Bosses.CelestialEmissary4]);
+        new FogGate("Celestial Emissary Arena Entrance", 2420993, 2421702, Maps.UpperCathedralWard, WarpEventType.FogGateEventFlag, 12421700, [Bosses.CelestialEmissary, Bosses.CelestialEmissaryBoss1, Bosses.CelestialEmissaryBoss2, Bosses.CelestialEmissaryBossTentacles1, Bosses.CelestialEmissaryBossTentacles2, Bosses.CelestialEmissaryAdd1, Bosses.CelestialEmissaryAdd2, Bosses.CelestialEmissaryAdd3, Bosses.CelestialEmissaryAdd4, Bosses.CelestialEmissaryAdd5, Bosses.CelestialEmissaryAdd6, Bosses.CelestialEmissaryAdd7, Bosses.CelestialEmissaryAdd8, Bosses.CelestialEmissaryAdd9, Bosses.CelestialEmissaryAdd10, Bosses.CelestialEmissaryAdd11, Bosses.CelestialEmissaryAdd12, Bosses.CelestialEmissaryAdd13]);
     public static FogGate CelestialEmissaryEntrance = 
         new FogGate("Celestial Emissary Entrance", 2420992, 2421700, Maps.UpperCathedralWard);
     public static FogGate CelestialEmissaryArenaExit = 
-        new FogGate("Celestial Emissary Arena Exit", 2420991, 2421701, Maps.UpperCathedralWard, WarpEventType.FogGateEventFlag, 12421700, [Bosses.CelestialEmissary1, Bosses.CelestialEmissary2, Bosses.CelestialEmissary3, Bosses.CelestialEmissary4]);
+        new FogGate("Celestial Emissary Arena Exit", 2420991, 2421701, Maps.UpperCathedralWard, WarpEventType.FogGateEventFlag, 12421700, [Bosses.CelestialEmissary, Bosses.CelestialEmissaryBoss1, Bosses.CelestialEmissaryBoss2, Bosses.CelestialEmissaryBossTentacles1, Bosses.CelestialEmissaryBossTentacles2, Bosses.CelestialEmissaryAdd1, Bosses.CelestialEmissaryAdd2, Bosses.CelestialEmissaryAdd3, Bosses.CelestialEmissaryAdd4, Bosses.CelestialEmissaryAdd5, Bosses.CelestialEmissaryAdd6, Bosses.CelestialEmissaryAdd7, Bosses.CelestialEmissaryAdd8, Bosses.CelestialEmissaryAdd9, Bosses.CelestialEmissaryAdd10, Bosses.CelestialEmissaryAdd11, Bosses.CelestialEmissaryAdd12, Bosses.CelestialEmissaryAdd13]);
     public static FogGate CelestialEmissaryExit = 
         new FogGate("Celestial Emissary Exit", 2420990, 2421703, Maps.UpperCathedralWard);
     
