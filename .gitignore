@@ -1,5 +1,8 @@
 .idea/
 bin/
+publish/
+releases/
+build/
 obj/
 Assets/Mod/dvdroot_ps4/event/*.bak
 gitSSHKey
