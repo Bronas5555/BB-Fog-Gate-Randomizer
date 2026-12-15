@@ -109,16 +109,17 @@ public class GameScaler
                     
                     //How far along in tree we are (0 - 1)
                     float percentage = (float)depth / maxDepth;
-                    float treeTier = percentage * 25f; //Max predefined tier is 25
+                    //Scale with S-curve function
+                    float scaledPercentage = MathUtil.SCurveFunction(0.126f, 1, percentage);
+                    float treeTier = scaledPercentage * 21.964f;
 
-                    float multiplier = treeTier / boss.ScalingTier * 0.5f;
-                    multiplier *= _difficultyModifier;
+                    float multiplier = treeTier / boss.ScalingTier;
 
                     //Scaling Damage Value
-                    int atkPhysScaled = (int)Math.Round(atkPhys * multiplier);
-                    int atkMagScaled =  (int)Math.Round(atkMag * multiplier);
-                    int atkFireScaled =  (int)Math.Round(atkFire * multiplier);
-                    int atkThunScaled =  (int)Math.Round(atkThun * multiplier);
+                    int atkPhysScaled = (int)Math.Ceiling(atkPhys * multiplier);
+                    int atkMagScaled =  (int)Math.Ceiling(atkMag * multiplier);
+                    int atkFireScaled =  (int)Math.Ceiling(atkFire * multiplier);
+                    int atkThunScaled =  (int)Math.Ceiling(atkThun * multiplier);
                     
                     //Setting Values in the Param Row
                     row["atkPhys"].Value = (ushort)atkPhysScaled;
@@ -126,10 +127,10 @@ public class GameScaler
                     row["atkFire"].Value = (ushort)atkFireScaled;
                     row["atkThun"].Value = (ushort)atkThunScaled;
                     
-                    /*Console.WriteLine($"Scaled Attack {row.Name}: " +
+                    Console.WriteLine($"Scaled Attack {row.Name}: " +
                                       $"{atkPhys}, {atkMag}, {atkFire}, {atkThun} --> " +
                                       $"{atkPhysScaled}, {atkMagScaled}, {atkFireScaled}, {atkThunScaled} ({multiplier})");
-                    */
+                    
                 }
             }
         }
