@@ -5,6 +5,7 @@ using System.Linq;
 using BB_Fog_Gate_Randomizer.Randomizer.Fog;
 using BB_Fog_Gate_Randomizer.Randomizer.Util;
 using BB_Fog_Gate_Randomizer.UserControls;
+using BB_Fog_Gate_Randomizer.Util;
 using HarfBuzzSharp;
 using SoulsFormats;
 
@@ -140,7 +141,7 @@ public class GameScaler
         //How far along in tree we are (0 - 1)
         float percentage = (float)depth / maxDepth;
         //Scale with S-curve function
-        float scaledPercentage = (float)(1.0 / (1 + Math.Pow(Math.E, -10 * (percentage - 0.5))));
+        float scaledPercentage = MathUtil.SCurveFunction(0.025f, 1, percentage);
         float treeTier = scaledPercentage * 21.964f;
 
         float multiplier = treeTier / boss.ScalingTier;

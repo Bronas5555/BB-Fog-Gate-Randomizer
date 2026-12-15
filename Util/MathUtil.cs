@@ -1,9 +1,11 @@
+using System;
+
 namespace BB_Fog_Gate_Randomizer.Util;
 
 public class MathUtil
 {
-    public static bool NumberBetween(int number, int min, int max)
+    public static float SCurveFunction(float min, float max, float x)
     {
-        return number >= min && number <= max;
+        return (float)((max - min) / (1 + Math.Pow(Math.E, -10 * (x - 0.5)))) + min;
     }
 }
