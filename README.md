@@ -53,6 +53,7 @@ Test wine by running:
 If the command isn't found wine isn't installed or not in your path.
 Tested Wine Versions: 
 * wine-9.0 (Ubuntu 9.0~repack-4build3)
+* wine-11.23
 
 </details>
 
