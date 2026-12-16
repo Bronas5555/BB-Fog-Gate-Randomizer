@@ -14,7 +14,8 @@ namespace BB_Fog_Gate_Randomizer.Randomizer.Scaling;
 public class GameScaler
 {
     private PARAM npcParams;
-    private PARAM npcAttackParams;
+    private PARAM npcAttackParamsOriginal;
+    private PARAM npcAttackParamsNew;
     private BND4 _parambnd;
     private Dictionary<string, PARAM> _parms;
     
@@ -92,47 +93,50 @@ public class GameScaler
 
     private void ScaleBossAttacks(ParamBoss boss, int depth)
     {
-        //Looping over all Rows in npcAttackParams
-        foreach (var row in npcAttackParams.Rows)
+        float percentage = (float)depth / maxDepth;
+
+        float scaledPercentage =
+            MathUtil.SCurveFunction(0.025f, 1, percentage);
+
+        float treeTier = scaledPercentage * 21.964f;
+        float multiplier = treeTier / boss.ScalingTier;
+
+        for (int i = 0; i < npcAttackParamsNew.Rows.Count; i++)
         {
-            //For each row, loop over the bosses id Ranges
-            foreach (var numberSpan in boss.NpcAttackIds)
+            var row = npcAttackParamsNew.Rows[i];
+
+            // Check whether this attack belongs to this boss
+            if (!boss.NpcAttackIds.Any(span =>
+                    span.isInsideIncludeBounds(row.ID)))
             {
-                //Check if current row is for the current Boss
-                if (numberSpan.isInsideIncludeBounds(row.ID))
-                {
-                    //Getting the Attacks default damage values
-                    ushort atkPhys = (ushort)row["atkPhys"].Value;
-                    ushort atkMag = (ushort)row["atkMag"].Value;
-                    ushort atkFire = (ushort)row["atkFire"].Value;
-                    ushort atkThun = (ushort)row["atkThun"].Value;
-                    
-                    //How far along in tree we are (0 - 1)
-                    float percentage = (float)depth / maxDepth;
-                    //Scale with S-curve function
-                    float scaledPercentage = MathUtil.SCurveFunction(0.126f, 1, percentage);
-                    float treeTier = scaledPercentage * 21.964f;
-
-                    float multiplier = treeTier / boss.ScalingTier;
-
-                    //Scaling Damage Value
-                    int atkPhysScaled = (int)Math.Ceiling(atkPhys * multiplier);
-                    int atkMagScaled =  (int)Math.Ceiling(atkMag * multiplier);
-                    int atkFireScaled =  (int)Math.Ceiling(atkFire * multiplier);
-                    int atkThunScaled =  (int)Math.Ceiling(atkThun * multiplier);
-                    
-                    //Setting Values in the Param Row
-                    row["atkPhys"].Value = (ushort)atkPhysScaled;
-                    row["atkMag"].Value = (ushort)atkMagScaled;
-                    row["atkFire"].Value = (ushort)atkFireScaled;
-                    row["atkThun"].Value = (ushort)atkThunScaled;
-                    
-                    Console.WriteLine($"Scaled Attack {row.Name}: " +
-                                      $"{atkPhys}, {atkMag}, {atkFire}, {atkThun} --> " +
-                                      $"{atkPhysScaled}, {atkMagScaled}, {atkFireScaled}, {atkThunScaled} ({multiplier})");
-                    
-                }
+                continue;
             }
+
+            // Retrieve values from the original, untouched PARAM
+            var originalRow = npcAttackParamsOriginal.Rows[i];
+
+            ushort atkPhys = (ushort)originalRow["atkPhys"].Value;
+            ushort atkMag = (ushort)originalRow["atkMag"].Value;
+            ushort atkFire = (ushort)originalRow["atkFire"].Value;
+            ushort atkThun = (ushort)originalRow["atkThun"].Value;
+
+            // Calculate scaled damage
+            int atkPhysScaled = (int)Math.Ceiling(atkPhys * multiplier);
+            int atkMagScaled = (int)Math.Ceiling(atkMag * multiplier);
+            int atkFireScaled = (int)Math.Ceiling(atkFire * multiplier);
+            int atkThunScaled = (int)Math.Ceiling(atkThun * multiplier);
+
+            // Write to the NEW PARAM
+            row["atkPhys"].Value = (ushort)atkPhysScaled;
+            row["atkMag"].Value = (ushort)atkMagScaled;
+            row["atkFire"].Value = (ushort)atkFireScaled;
+            row["atkThun"].Value = (ushort)atkThunScaled;
+
+            Console.WriteLine(
+                $"Scaled Attack {row.Name}: " +
+                $"{atkPhys}, {atkMag}, {atkFire}, {atkThun} --> " +
+                $"{atkPhysScaled}, {atkMagScaled}, " +
+                $"{atkFireScaled}, {atkThunScaled} ({multiplier})");
         }
     }
 
@@ -182,9 +186,27 @@ public class GameScaler
             }
         }
         
-        npcParams = _parms["N:\\SPRJ\\data\\INTERROOT_ps4\\param\\GameParam\\64bit\\NpcParam"];
-        npcAttackParams = _parms["N:\\SPRJ\\data\\INTERROOT_ps4\\param\\GameParam\\64bit\\AtkParam_Npc"];
-        
+        string attackParamPath =
+            "N:\\SPRJ\\data\\INTERROOT_ps4\\param\\GameParam\\64bit\\AtkParam_Npc";
+
+        npcParams = _parms[
+            "N:\\SPRJ\\data\\INTERROOT_ps4\\param\\GameParam\\64bit\\NpcParam"
+        ];
+
+        // Keep the original PARAM untouched
+        npcAttackParamsOriginal = _parms[attackParamPath];
+
+        // Create an independent copy
+        npcAttackParamsNew = PARAM.Read(npcAttackParamsOriginal.Write());
+
+        // Reapply the paramdefs because the deserialized PARAM needs them
+        if (!npcAttackParamsNew.ApplyParamdefCarefully(paramdefs))
+        {
+            throw new Exception("Could not apply Paramdef to copied AtkParam_Npc!");
+        }
+
+        // Make sure SaveParam() writes the modified copy
+        _parms[attackParamPath] = npcAttackParamsNew;
     }
 
     private void SaveParam()
