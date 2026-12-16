@@ -108,9 +108,9 @@ public static class FogGates
     public static FogGate ShadowsOfYharnamArenaExit = new FogGate("Shadows of Yharnam Arena Exit", 2700996, 2701803, [], [], Maps.ForbiddenWoods, WarpEventType.FogGateEventFlag, 12701800, [Bosses.ShadowOfYharnam1, Bosses.ShadowOfYharnam2, Bosses.ShadowOfYharnam3]);
     public static FogGate ShadowsOfYharnamExit      = new FogGate("Shadows of Yharnam Exit", 2700995, 2701801, Maps.ForbiddenWoods);
     public static FogGate MPGWoodsEntranceToWoods = 
-        new FogGate("MPG at Beginning of Forbidden Woods, towards Woods", 2700994, 2707999, [], [Requirements.ForbiddenWoodsAccess, Requirements.TonsilStoneObtained], Maps.ForbiddenWoods);
+        new FogGate("MPG at Beginning of Forbidden Woods, towards Woods", 2700994, 2707999, [Requirements.VicarAmeliaDefeated], [Requirements.ForbiddenWoodsAccess, Requirements.TonsilStoneObtained], Maps.ForbiddenWoods);
     public static FogGate MPGWoodsEntranceToYharnam = 
-        new FogGate("MPG at Beginning of Forbidden Woods, towards Yharnam", 2700993, 2701999, Maps.ForbiddenWoods);
+        new FogGate("MPG at Beginning of Forbidden Woods, towards Yharnam", 2700993, 2701999, [Requirements.InnerCathedralWardAccess], [],Maps.ForbiddenWoods);
     public static FogGate MPGCaveToIosefkasClinicWoods = 
         new FogGate("MPG Cave to Iosefkas Clinic, towards Woods", 2700992, 2701998, [], [Requirements.ForbiddenWoodsAccess, Requirements.TonsilStoneObtained], Maps.ForbiddenWoods);
     public static FogGate MPGCaveToIosefkasClinicCave = 
@@ -240,6 +240,7 @@ public static class FogGates
         
         WarpToOldHuntersDLC.SetupWalkNeighbours([
             VicarAmeliaEntrance,
+            MPGWoodsEntranceToYharnam,
             MPGBeforeOldYharnamLanternTowardsCathedralWard,
             MPGBeforeSacrificalConnectionChurchCathedralWard,
             MPGInfrontHemwickCharnelLaneCathedralWard,
@@ -247,6 +248,7 @@ public static class FogGates
             MPGUpperCathedralCathedralWard]);
         CathedralWardMPGToCathedralWard.SetupWalkNeighbours([
             VicarAmeliaEntrance,
+            MPGWoodsEntranceToYharnam,
             MPGBeforeOldYharnamLanternTowardsCathedralWard, 
             MPGBeforeSacrificalConnectionChurchCathedralWard, 
             MPGInfrontHemwickCharnelLaneCathedralWard,
@@ -260,9 +262,11 @@ public static class FogGates
             MPGInfrontHemwickCharnelLaneCathedralWard,
             CathedralWardMPGToCathedralWard,
             WarpToOldHuntersDLC,
+            MPGWoodsEntranceToYharnam,
             MPGUpperCathedralCathedralWard]);
         MPGInfrontHemwickCharnelLaneCathedralWard.SetupWalkNeighbours([
             CathedralWardMPGToCathedralWard,
+            MPGWoodsEntranceToYharnam,
             VicarAmeliaEntrance,
             MPGBeforeOldYharnamLanternTowardsCathedralWard,
             MPGBeforeSacrificalConnectionChurchCathedralWard,
