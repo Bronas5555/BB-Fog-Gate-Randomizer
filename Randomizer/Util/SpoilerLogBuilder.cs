@@ -10,12 +10,12 @@ public class SpoilerLogBuilder
 {
     private static HashSet<FogGate> printedGates;
     
-    public static string CreateSpoilerLogString(FogRandomizer randomizer)
+    public static string CreateSpoilerLogString(FogRandomizer randomizer, int startSeed)
     {
         printedGates = new HashSet<FogGate>();
         var sb = new StringBuilder();
 
-        sb.AppendLine($"Seed: {randomizer.GetSeed()}");
+        sb.AppendLine($"Seed: {startSeed}");
         
         Print(randomizer.GetStartGate(), sb);
 

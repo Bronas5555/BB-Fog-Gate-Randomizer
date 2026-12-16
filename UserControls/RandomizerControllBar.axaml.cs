@@ -218,7 +218,6 @@ public partial class RandomizerControllBar : UserControl
             Console.WriteLine("Randomizer failed");
             return;
         }
-        //randomizer.Randomize();
         
         RandomizerProgressWindow.AddLogLine("Writing Events");
         randomizer.WriteToEmevd();
@@ -236,13 +235,13 @@ public partial class RandomizerControllBar : UserControl
         await DarkScript3.BatchRecompileAsync("./WorkingDirectory", "./Fog Gate Randomizer/Fog Gate Randomizer/dvdroot_ps4/event");
         
         RandomizerProgressWindow.AddLogLine("Copying Map Files");
-        //Copys modified Map Files to mod output folder
+        //Copies modified Map Files to mod output folder
         ModBuilder.CopyModdedMapFilesToModFolder();
         
         RandomizerProgressWindow.AddLogLine("Creating Spoiler Log");
         try
         {
-            string spoilerLog = SpoilerLogBuilder.CreateSpoilerLogString(randomizer);
+            string spoilerLog = SpoilerLogBuilder.CreateSpoilerLogString(randomizer, int.Parse(SeedTextBox.Text));
             Console.WriteLine(spoilerLog);
             SpoilerLogBuilder.SaveSpoilerLog(spoilerLog);
         }
