@@ -50,20 +50,31 @@ public class GameScaler
         SaveParam();
     }
     
-    private void ScaleBosses(FogGate gate, int depth = 1)
+    private void ScaleBosses(FogGate startGate)
     {
-        if (!_visitedGates.Add(gate))
-            return;
-        
-        //if (gate.ParamBosses != null) ScaleGatesBosses(gate.ParamBosses, depth);
+        var queue = new Queue<(FogGate Gate, int Depth)>();
+        var visitedGates = new HashSet<FogGate>();
 
-        if (gate.LinkedFogGate != null)
+        queue.Enqueue((startGate, 1));
+
+        while (queue.Count > 0)
         {
-            if (gate.LinkedFogGate.ParamBosses != null) ScaleGatesBosses(gate.LinkedFogGate.ParamBosses, depth);
+            var (gate, depth) = queue.Dequeue();
 
-            foreach (var neighbour in gate.LinkedFogGate.WalkNeighbours)
+            if (gate?.LinkedFogGate == null) continue;
+
+            var destination = gate.LinkedFogGate;
+
+            // Avoid processing the same destination more than once
+            if (!visitedGates.Add(destination)) continue;
+
+            // Scale bosses at the destination
+            if (destination.ParamBosses != null) ScaleGatesBosses(destination.ParamBosses, depth);
+
+            // Add all gates reachable by walking
+            foreach (var neighbour in destination.WalkNeighbours)
             {
-                ScaleBosses(neighbour, depth + 1);
+                queue.Enqueue((neighbour, depth + 1));
             }
         }
     }
@@ -87,7 +98,8 @@ public class GameScaler
     {
         float percentage = (float)depth / maxDepth;
 
-        float scaledPercentage = MathUtil.SCurveFunction(0.15f, 1, percentage);
+        //float scaledPercentage = MathUtil.SCurveFunction(0.15f, 1, percentage);
+        float scaledPercentage = MathUtil.Remap(percentage, 0, 1, 0.25f, 1);
         
         float treeTier = scaledPercentage * 14;
         float multiplier = treeTier / boss.ScalingTier;
@@ -137,7 +149,8 @@ public class GameScaler
         //How far along in tree we are (0 - 1)
         float percentage = (float)depth / maxDepth;
         //Scale with S-curve function
-        float scaledPercentage = MathUtil.SCurveFunction(0.06f, 1, percentage);
+        //float scaledPercentage = MathUtil.SCurveFunction(0.06f, 1, percentage);
+        float scaledPercentage = percentage;
         float treeTier = scaledPercentage * 14;
 
         float multiplier = treeTier / boss.ScalingTier;
