@@ -96,11 +96,11 @@ public static class FogGates
     public static FogGate WetNurseArenaEntrance = new FogGate("Margo's Wet Nurse Arena Entrance", 2600996, 2601801, Maps.NightmareOfMensis, WarpEventType.FogGateEventFlag, 12601800, [Bosses.WetNurse1, Bosses.WetNurse2]);
     public static FogGate WetNurseEntrance         = new FogGate("Margo's Wet Nurse Entrance", 2600997, 2601800, Maps.NightmareOfMensis);
     public static FogGate MicolashArenaEntrance = 
-        new FogGate("Micolash Arena Entrance", 2600994, 2601851, [], [], Maps.NightmareOfMensis, WarpEventType.FogGateEventFlag, 12601850);
+        new FogGate("Micolash Arena Entrance", 2600994, 2601851, [], [], Maps.NightmareOfMensis, WarpEventType.FogGateEventFlag, 12601850, [], [NPCs.Micolash]);
     public static FogGate MicolashEntrance      = new FogGate("Micolash Entrance", 2600995, 2601850, Maps.NightmareOfMensis);
     public static FogGate MicolashExitMetalGateEyeBridge = new FogGate("Micolash Bridge Exit", 2600993, 2601859, Maps.NightmareOfMensis);
     public static FogGate MicolashArenaExitMetalGateEyeBridge = 
-        new FogGate("Micolash Bridge Arena Exit", 2600992, 2601858, [], [], Maps.NightmareOfMensis, WarpEventType.FogGateEventFlag, 12601850);
+        new FogGate("Micolash Bridge Arena Exit", 2600992, 2601858, [], [], Maps.NightmareOfMensis, WarpEventType.FogGateEventFlag, 12601850, [], [NPCs.Micolash]);
     
     //m27_00_00_01 Forbidden Woods (8)
     public static FogGate ShadowsOfYharnamArenaEntrance = new FogGate("Shadows of Yharnam Arena Entrance", 2700998, 2701802, [], [], Maps.ForbiddenWoods, WarpEventType.FogGateEventFlag, 12701800, [Bosses.ShadowOfYharnam1, Bosses.ShadowOfYharnam2, Bosses.ShadowOfYharnam3]);

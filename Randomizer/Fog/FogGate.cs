@@ -16,6 +16,7 @@ public class FogGate
     public WarpEventType     WarpEventType;
     public int               RequiredEventFlag;
     public List<ParamBoss>?  ParamBosses;
+    public List<ParamNpc>?   ParamNpcs;
 
     //All Fog Gates which can be reached by walking from this Fog Gate
     //Can still be inaccessible due to Requirements
@@ -31,7 +32,8 @@ public class FogGate
         MapName mapName,
         WarpEventType warpEventType = WarpEventType.FogGate,
         int requiredEventFlag = -1,
-        List<ParamBoss>? paramBosses = null)
+        List<ParamBoss>? paramBosses = null,
+        List<ParamNpc>? paramNpcs = null)
     {
         Name = name;
         SpawnPointEntityId = spawnPointEntityId;
@@ -42,6 +44,7 @@ public class FogGate
         MapName = mapName;
         ParamBosses = paramBosses;
         RequiredEventFlag = requiredEventFlag;
+        ParamNpcs = paramNpcs;
     }
 
     public FogGate(
@@ -53,7 +56,8 @@ public class FogGate
         MapName mapName,
         WarpEventType warpEventType = WarpEventType.FogGate,
         int requiredEventFlag = -1,
-        List<ParamBoss>? paramBoses = null)
+        List<ParamBoss>? paramBoses = null,
+        List<ParamNpc>? paramNpcs = null)
     {
         Name = name;
         SpawnPointEntityId = spawnPointEntityId;
@@ -64,6 +68,7 @@ public class FogGate
         MapName = mapName;
         ParamBosses = paramBoses;
         RequiredEventFlag = requiredEventFlag;
+        ParamNpcs = paramNpcs;
     }
     
     public bool IsAccessible(PlayerState player)

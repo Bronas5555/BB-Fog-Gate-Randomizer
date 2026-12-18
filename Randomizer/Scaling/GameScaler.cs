@@ -16,15 +16,16 @@ public class GameScaler
     private PARAM npcParams;
     private PARAM npcAttackParamsOriginal;
     private PARAM npcAttackParamsNew;
+    private PARAM CharaInitParam;
     private BND4 _parambnd;
     private Dictionary<string, PARAM> _parms;
     
     private int maxDepth = 0;
 
     private FogGate _startGate;
-
-    private HashSet<FogGate> _visitedGates;
+    
     private HashSet<ParamBoss> _scaledBosses;
+    private HashSet<ParamNpc> _scaledNpcs;
 
     private float _difficultyModifier = 1f;
 
@@ -33,8 +34,8 @@ public class GameScaler
         SetupParams();
         maxDepth = TreeUtil.GetDepth(startGate);
         _startGate = startGate;
-        _visitedGates = new HashSet<FogGate>();
         _scaledBosses = new HashSet<ParamBoss>();
+        _scaledNpcs = new HashSet<ParamNpc>();
     }
 
     public void ScaleBosses()
@@ -70,12 +71,59 @@ public class GameScaler
 
             // Scale bosses at the destination
             if (destination.ParamBosses != null) ScaleGatesBosses(destination.ParamBosses, depth);
-
+            if(destination.ParamNpcs != null) ScaleGatesNPCs(destination.ParamNpcs, depth);
+            
             // Add all gates reachable by walking
             foreach (var neighbour in destination.WalkNeighbours)
             {
                 queue.Enqueue((neighbour, depth + 1));
             }
+        }
+    }
+
+    private void ScaleGatesNPCs(List<ParamNpc> npcs, int depth)
+    {
+        foreach (ParamNpc npc in npcs)
+        {
+            if (_scaledNpcs.Contains(npc)) continue;
+            
+            float percentage = (float)depth / maxDepth;
+            
+            float scaledPercentage = MathUtil.Remap(percentage, 0, 1, 0.25f, 1);
+        
+            float treeTier = scaledPercentage * 14;
+            float multiplier = treeTier / npc.ScalingTier;
+
+            PARAM.Row row = CharaInitParam[npc.CharacterInitParamId];
+            
+            byte vigor =              (byte)row["baseVit"].Value;
+            byte endurance =          (byte)row["baseEnd"].Value;
+            byte strength =           (byte)row["baseStr"].Value;
+            byte dexterity =          (byte)row["baseDex"].Value;
+            byte intelligence =       (byte)row["baseMag"].Value;
+            byte faith =              (byte)row["baseFai"].Value;
+
+            int scaledVigor = (int)Math.Round(vigor * multiplier);
+            int scaledEndurance =  (int)Math.Round(endurance * multiplier);
+            int scaledStrength =  (int)Math.Round(strength * multiplier);
+            int scaledDexterity =  (int)Math.Round(dexterity * multiplier);
+            int scaledIntelligence =  (int)Math.Round(intelligence * multiplier);
+            int scaledFaith = (int)Math.Round(faith * multiplier);
+            
+            row["baseVit"].Value = (byte)scaledVigor;
+            row["baseEnd"].Value = (byte)scaledEndurance;
+            row["baseStr"].Value = (byte)scaledStrength;
+            row["baseDex"].Value = (byte)scaledDexterity;
+            row["baseMag"].Value = (byte)scaledIntelligence;
+            row["baseFai"].Value = (byte)scaledFaith;
+            
+            Console.WriteLine($"Scaled NPC {row.Name}: " +
+                              $"({vigor}, {endurance}, {strength}, {dexterity}, {intelligence}, {faith}) ---> " +
+                              $"({scaledVigor}, {scaledEndurance}, {scaledStrength}, {scaledDexterity}, {scaledIntelligence}, {scaledFaith}) " +
+                              $"Depth: {depth}/{maxDepth} " +
+                              $"Tier: {npc.ScalingTier} --> {treeTier}");
+            
+            _scaledNpcs.Add(npc);
         }
     }
 
@@ -189,6 +237,13 @@ public class GameScaler
                 Console.WriteLine(name);
             }
         }
+
+        foreach (var pair in _parms)
+        {
+            Console.WriteLine(pair.Key);
+        }
+
+        CharaInitParam = _parms["N:\\SPRJ\\data\\INTERROOT_ps4\\param\\GameParam\\64bit\\CharaInitParam"];
         
         string attackParamPath =
             "N:\\SPRJ\\data\\INTERROOT_ps4\\param\\GameParam\\64bit\\AtkParam_Npc";
