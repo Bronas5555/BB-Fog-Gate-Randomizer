@@ -6,7 +6,4 @@ Integrate Snatcher Warps. Needs Blood Starved beast Dead, but becomes unavailabl
 
 MPG Hypogean Goal Cave to Darkbeast Paarl, towards Darkbeast Paarl Warp doesn't work
 
-If randomization fails on first try, new seed gets generated. This new seed is written in spoiler log, 
-instead of original seed, which could cause confusion.
 
-Micolash ins't being scaled yet
