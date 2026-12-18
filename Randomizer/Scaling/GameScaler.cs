@@ -55,7 +55,7 @@ public class GameScaler
         if (!_visitedGates.Add(gate))
             return;
         
-        if (gate.ParamBosses != null) ScaleGatesBosses(gate.ParamBosses, depth);
+        //if (gate.ParamBosses != null) ScaleGatesBosses(gate.ParamBosses, depth);
 
         if (gate.LinkedFogGate != null)
         {
@@ -77,15 +77,7 @@ public class GameScaler
             int newHp = GetScaledBossHp(boss, depth);
             
             WriteBossHp(boss, newHp);
-            
-            try
-            {
-                ScaleBossAttacks(boss, depth);
-            }
-            catch (Exception e)
-            {
-                Console.WriteLine(e);
-            }
+            ScaleBossAttacks(boss, depth);
             
             _scaledBosses.Add(boss);
         }
@@ -95,10 +87,9 @@ public class GameScaler
     {
         float percentage = (float)depth / maxDepth;
 
-        float scaledPercentage =
-            MathUtil.SCurveFunction(0.025f, 1, percentage);
-
-        float treeTier = scaledPercentage * 21.964f;
+        float scaledPercentage = MathUtil.SCurveFunction(0.15f, 1, percentage);
+        
+        float treeTier = scaledPercentage * 14;
         float multiplier = treeTier / boss.ScalingTier;
 
         for (int i = 0; i < npcAttackParamsNew.Rows.Count; i++)
@@ -146,8 +137,8 @@ public class GameScaler
         //How far along in tree we are (0 - 1)
         float percentage = (float)depth / maxDepth;
         //Scale with S-curve function
-        float scaledPercentage = MathUtil.SCurveFunction(0.025f, 1, percentage);
-        float treeTier = scaledPercentage * 21.964f;
+        float scaledPercentage = MathUtil.SCurveFunction(0.06f, 1, percentage);
+        float treeTier = scaledPercentage * 14;
 
         float multiplier = treeTier / boss.ScalingTier;
         
