@@ -71,7 +71,7 @@ public class Requirement
 
     public override string ToString()
     {
-        string result = "";
+        string result = "(";
         switch(Type)
         {
             case RequirementType.Item: result += Item.Name; break;
@@ -91,7 +91,7 @@ public class Requirement
             }
         }
 
-        if (result != "") return result;
+        if (result != "") return result + ")";
         return "Error, Unknown RequirementType";
     }
 }

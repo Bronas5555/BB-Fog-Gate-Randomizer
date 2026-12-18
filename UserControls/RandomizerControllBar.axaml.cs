@@ -244,11 +244,13 @@ public partial class RandomizerControllBar : UserControl
             string spoilerLog = SpoilerLogBuilder.CreateSpoilerLogString(randomizer, int.Parse(SeedTextBox.Text));
             Console.WriteLine(spoilerLog);
             SpoilerLogBuilder.SaveSpoilerLog(spoilerLog);
+            VisualGraphBuilder.GenerateGraph(randomizer.GetStartGate());
         }
         catch (Exception e)
         {
             Console.WriteLine(e);
         }
+        
         
         
         RandomizerProgressWindow.AddLogLine("Finished");
