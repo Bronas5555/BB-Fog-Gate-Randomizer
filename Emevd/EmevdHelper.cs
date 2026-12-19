@@ -232,12 +232,13 @@ public class EmevdHelper
     public static void WriteWinCondition(int winConditionIndex)
     {
         EmevdScript huntersDreamScript = new EmevdScript(Maps.HuntersDream);
-
+        Console.WriteLine("Hunters Dream Script Loaded");
         switch (winConditionIndex)
         {
             case 0:
             {
                 (string, int) ev = WetNurseKilledEvent();
+                Console.WriteLine("Got Event");
                 huntersDreamScript.AddEvent(ev.Item1, ev.Item2);
                 break;
             }
@@ -255,6 +256,7 @@ public class EmevdHelper
             }
             default: throw new NotImplementedException("Unknown win condition index: " + winConditionIndex);
         }
+        Console.WriteLine("Win Condition processed");
         huntersDreamScript.WriteToDisk();
     }
 

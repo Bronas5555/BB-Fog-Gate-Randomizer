@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -30,6 +31,7 @@ public class EmevdScript
     private void RegisterEvent(int eventId)
     {
         string registerLine = $"    InitializeEvent(0, {eventId}, 0);\n";
+        Console.WriteLine(Map.Name);
         _script.Insert(11, registerLine);
     }
 

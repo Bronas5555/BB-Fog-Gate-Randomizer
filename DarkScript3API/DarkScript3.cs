@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using BB_Fog_Gate_Randomizer.Settings;
 using BB_Fog_Gate_Randomizer.Windows;
 
 namespace BB_Fog_Gate_Randomizer.DarkScript3API;
@@ -22,8 +23,12 @@ public class DarkScript3
 
     private static async Task BatchDecompileLinux(string sourceFolder, string outputFolder)
     {
+        LoadWinePrefixPath();
         Console.WriteLine("Started Decompiling");
         ProcessStartInfo psi = LinuxSetupProcessStartInfoWithoutEnviromentVariables();
+        
+        psi.Environment.Add("WINEPREFIX", _winePrefixPath);
+        Console.WriteLine("WINEPREFIX: " + _winePrefixPath);
         
         string args = $"{DarkScriptExe} " +
                       $"/cmd " +
@@ -62,9 +67,10 @@ public class DarkScript3
 
     private static async Task BatchRecompileLinux(string sourceFolder, string outputFolder)
     {
+        LoadWinePrefixPath();
         ProcessStartInfo psi = LinuxSetupProcessStartInfoWithoutEnviromentVariables();
         
-        psi.Environment.Add("WINEPREFIX", "/home/jonas/.bbfoggaterandoprefix/");
+        psi.Environment.Add("WINEPREFIX", _winePrefixPath);
         
         string args = $"{DarkScriptExe} " +
                       $"/cmd " +
@@ -112,26 +118,14 @@ public class DarkScript3
             psi.Environment.Remove(key);
         }
         
-        //TODO: Let user choose wineprefix
         psi.Environment.Add("WINEPREFIX", _winePrefixPath);
         Console.WriteLine(_winePrefixPath);
 
         return psi;
     }
-    public static void SetWinePrefixPath(string path)
-    {
-        _winePrefixPath = path;
-
-        File.WriteAllText("./config.txt", path);
-        
-    }
-
+    
     public static void LoadWinePrefixPath()
     {
-        if (File.Exists("./config.txt"))
-        {
-            _winePrefixPath = File.ReadAllText("./config.txt");
-            Console.WriteLine("Loaded Wine Prefix Path: " + _winePrefixPath);
-        }
+        _winePrefixPath = SettingsManager.GetWinePrefixPath();
     }
 }

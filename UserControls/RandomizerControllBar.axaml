@@ -11,13 +11,22 @@
         Margin="5"
         ColumnDefinitions="Auto, *, Auto">
         <Grid
-            RowDefinitions="Auto, Auto, Auto"
-            
+            RowDefinitions="Auto, Auto, Auto, Auto"
             VerticalAlignment="Bottom"
             Grid.Column="0">
-            <Button 
+            <Button
+                Name="ModLocationButton"
+                ToolTip.Tip="Choose where the Randomizer puts the generated Mod Files."
+                HorizontalAlignment="Stretch"
+                Grid.Row="0">
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    Text="Mod Location"></TextBlock>
+            </Button>
+            <Button
+                ToolTip.Tip="Choose which wine prefix to use by selecting its folder."
                 Name="WinePrefixButton"
-                Grid.Row="0"
+                Grid.Row="1"
                 HorizontalAlignment="Stretch">
                 <TextBlock 
                     Text="Wine Prefix"
@@ -25,7 +34,7 @@
             </Button>
             <Button 
                 ToolTip.Tip="Launches the Live Tracker. It tells you where you can go from your current position. Has to be controlled manually."
-                Grid.Row="1"
+                Grid.Row="2"
                 Name="TrackerButton"
                 HorizontalAlignment="Stretch">
                         <TextBlock
@@ -34,7 +43,7 @@
                 </Button>
                 <Button 
                     ToolTip.Tip="Opens the Folder containing the Spoiler Logs."
-                    Grid.Row="2"
+                    Grid.Row="3"
                     HorizontalAlignment="Stretch"
                     Name="SpoilerLogsButton">Spoiler Logs</Button>
         </Grid>

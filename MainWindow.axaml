@@ -9,11 +9,13 @@
         Width="600"
         Height="800">
     <Grid
-        RowDefinitions="Auto, *, Auto">
+        RowDefinitions="Auto, *, Auto, Auto">
         
         <controls:RandomizerSettings
             Grid.Row="1"></controls:RandomizerSettings>
         <controls:RandomizerControllBar
             Grid.Row="2"></controls:RandomizerControllBar>
+        <controls:ModLocationDisplay
+            Grid.Row="3"></controls:ModLocationDisplay>
     </Grid>
 </Window>

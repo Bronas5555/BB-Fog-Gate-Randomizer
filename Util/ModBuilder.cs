@@ -1,4 +1,6 @@
+using System;
 using System.IO;
+using BB_Fog_Gate_Randomizer.Settings;
 
 namespace BB_Fog_Gate_Randomizer.Util;
 
@@ -7,19 +9,25 @@ public class ModBuilder
     public static void CopyModdedMapFilesToModFolder()
     {
         string sourceDir = "./Assets/Mod/dvdroot_ps4/map";
-        string destinationDir = "./Fog Gate Randomizer/Fog Gate Randomizer/dvdroot_ps4/map";
+        string modLocation = SettingsManager.GetModLocationPath();
+        string destinationDir = Path.Join(modLocation, "/Fog Gate Randomizer/dvdroot_ps4/map");
         FileUtil.CopyDirectory(sourceDir, destinationDir);
     }
 
     public static void DeleteCreatedModFiles()
     {
-        if (Directory.Exists("./Fog Gate Randomizer/Fog Gate Randomizer/"))
+        string modLocation = SettingsManager.GetModLocationPath();
+        Console.WriteLine("Deleting");
+        if (Directory.Exists(modLocation))
         {
-            Directory.Delete("./Fog Gate Randomizer/Fog Gate Randomizer/", true);
+            if (Directory.Exists(Path.Join(modLocation, "Fog Gate Randomizer")))
+            {
+                Directory.Delete(Path.Join(modLocation, "Fog Gate Randomizer"), true);
+            }
         }
         else
         {
-            Directory.CreateDirectory("./Fog Gate Randomizer/Fog Gate Randomizer/");
+            Directory.CreateDirectory(Path.Join(modLocation, "Fog Gate Randomizer"));
         }
     }
 }

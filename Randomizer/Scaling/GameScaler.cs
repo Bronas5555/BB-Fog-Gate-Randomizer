@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using BB_Fog_Gate_Randomizer.Randomizer.Fog;
 using BB_Fog_Gate_Randomizer.Randomizer.Util;
+using BB_Fog_Gate_Randomizer.Settings;
 using BB_Fog_Gate_Randomizer.UserControls;
 using BB_Fog_Gate_Randomizer.Util;
 using HarfBuzzSharp;
@@ -277,7 +278,10 @@ public class GameScaler
                 file.Bytes = _parms[name].Write();
         }
 
-        _parambnd.Write("./Fog Gate Randomizer/Fog Gate Randomizer/dvdroot_ps4/param/gameparam/gameparam.parambnd.dcx");
+        //_parambnd.Write("./Fog Gate Randomizer/Fog Gate Randomizer/dvdroot_ps4/param/gameparam/gameparam.parambnd.dcx");
+        _parambnd.Write(
+            Path.Join(SettingsManager.GetModLocationPath(), 
+                "Fog Gate Randomizer/dvdroot_ps4/param/gameparam/gameparam.parambnd.dcx"));
     }
     private void WriteBossHp(ParamBoss boss, int newHp)
     {

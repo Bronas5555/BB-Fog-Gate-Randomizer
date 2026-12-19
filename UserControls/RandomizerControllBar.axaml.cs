@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
@@ -15,6 +16,7 @@ using BB_Fog_Gate_Randomizer.Randomizer;
 using BB_Fog_Gate_Randomizer.Randomizer.Fog;
 using BB_Fog_Gate_Randomizer.Randomizer.Scaling;
 using BB_Fog_Gate_Randomizer.Randomizer.Util;
+using BB_Fog_Gate_Randomizer.Settings;
 using BB_Fog_Gate_Randomizer.Util;
 using BB_Fog_Gate_Randomizer.Windows;
 
@@ -42,6 +44,7 @@ public partial class RandomizerControllBar : UserControl
         DeletePresetButton.Click += DeletePresetButton_Click;
         PresetFolderButton.Click += PresetFolderButton_Click;
         WinePrefixButton.Click += WinePrefixButton_Click;
+        ModLocationButton.Click += ModLocationButton_Click;
             
         ReloadPresets();
 
@@ -49,6 +52,27 @@ public partial class RandomizerControllBar : UserControl
         {
             WinePrefixButton.IsVisible = false;
         }
+    }
+
+    private async void ModLocationButton_Click(object? sender, RoutedEventArgs e)
+    {
+        var storage = (TopLevel.GetTopLevel(this) as Window).StorageProvider;
+        if(!storage.CanPickFolder)
+        {
+            await UiUtil.ShowMessageBoxAsync(TopLevel.GetTopLevel(this) as Window, "Can't pick folder on this Platform");
+            return;
+        }
+        IReadOnlyList<IStorageFolder> list = await storage.OpenFolderPickerAsync(new FolderPickerOpenOptions
+        {
+            Title = "Choose Mod Folder",
+            SuggestedStartLocation = await storage.TryGetFolderFromPathAsync("~/"),
+            AllowMultiple = false,
+        });
+        if (list.Count == 0) return;
+        
+        SettingsManager.SetGeneratedModLocationPath(list[0].Path.AbsolutePath);
+        UiUtil.ShowMessageBoxAsync(TopLevel.GetTopLevel(this) as Window, 
+            "Generated Mod Files will now be put in: " +  list[0].Path.AbsolutePath);
     }
 
     private async void WinePrefixButton_Click(object? sender, RoutedEventArgs e)
@@ -68,9 +92,10 @@ public partial class RandomizerControllBar : UserControl
         });
         if (list.Count == 0) return;
         Console.WriteLine(list[0].Path.AbsolutePath);
-        DarkScript3.SetWinePrefixPath(list[0].Path.AbsolutePath);
+        //DarkScript3.SetWinePrefixPath(list[0].Path.AbsolutePath);
+        SettingsManager.SetWinePrefixPath(list[0].Path.AbsolutePath);
         UiUtil.ShowMessageBoxAsync(TopLevel.GetTopLevel(this) as Window,
-            "Active Wine Prefix is now " + list[0].Path.AbsolutePath);
+            "Active Wine Prefix is now: " + list[0].Path.AbsolutePath);
     }
 
     private void PresetFolderButton_Click(object? sender, RoutedEventArgs e)
@@ -221,9 +246,16 @@ public partial class RandomizerControllBar : UserControl
         
         RandomizerProgressWindow.AddLogLine("Writing Events");
         randomizer.WriteToEmevd();
-        
-        EmevdHelper.WriteWinCondition(RandomizerSettings.Instance.WinConditionBox.SelectedIndex);
-
+        Console.WriteLine("Warps written");
+        try
+        {
+            EmevdHelper.WriteWinCondition(RandomizerSettings.Instance.WinConditionBox.SelectedIndex);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex);
+        }
+        Console.WriteLine("Events processed");
         if (RandomizerSettings.Instance.ScaleCheckBox.IsChecked.Value)
         {
             RandomizerProgressWindow.AddLogLine("Scaling Bosses");
@@ -232,7 +264,8 @@ public partial class RandomizerControllBar : UserControl
         }
         
         RandomizerProgressWindow.AddLogLine("Recompiling Game Files");
-        await DarkScript3.BatchRecompileAsync("./WorkingDirectory", "./Fog Gate Randomizer/Fog Gate Randomizer/dvdroot_ps4/event");
+        string modLocation = SettingsManager.GetModLocationPath();
+        await DarkScript3.BatchRecompileAsync("./WorkingDirectory", Path.Join(modLocation, "/Fog Gate Randomizer/dvdroot_ps4/event"));
         
         RandomizerProgressWindow.AddLogLine("Copying Map Files");
         //Copies modified Map Files to mod output folder
@@ -250,8 +283,6 @@ public partial class RandomizerControllBar : UserControl
         {
             Console.WriteLine(e);
         }
-        
-        
         
         RandomizerProgressWindow.AddLogLine("Finished");
         RandomizerProgressWindow.AllowContinue(true);
