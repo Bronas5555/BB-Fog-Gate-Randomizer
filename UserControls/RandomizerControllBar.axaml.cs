@@ -173,7 +173,7 @@ public partial class RandomizerControllBar : UserControl
 
     private void OpenModFolderButton_Click(object? sender, RoutedEventArgs e)
     {
-        FileUtil.OpenDirectoryInFileManager("./Fog Gate Randomizer");
+        FileUtil.OpenDirectoryInFileManager(SettingsManager.GetModLocationPath());
     }
 
     private void RandomizeButton_Click(object? sender, RoutedEventArgs e)

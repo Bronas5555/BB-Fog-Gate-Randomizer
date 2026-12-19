@@ -126,7 +126,7 @@ public static class FogGates
     public static FogGate MPGYahargulEntranceCathedralWard =
         new FogGate("MPG at Beginning of Yahar'gul, towards Sacrificial Church", 2800993, 2801999, [Requirements.RomDefeated], [], Maps.YahargulUnseenVillage);
     public static FogGate MPGHypogeanGoalPaarl =
-        new FogGate("MPG Hypogean Goal Cave to Darkbeast Paarl, towards Darkbeast Paarl", 2800991, 2801998, Maps.YahargulUnseenVillage);
+        new FogGate("MPG Hypogean Goal Cave to Darkbeast Paarl, towards Darkbeast Paarl", 2800991, 2801996, Maps.YahargulUnseenVillage);
     public static FogGate MPGHypogeanGoalGoal =
         new FogGate("MPG Hypogean Goal Cave to Darkbeast Paarl, towards Hypogean Goal", 2800990, 2801997, [], [], Maps.YahargulUnseenVillage);
     public static FogGate WarpToLectureBuildingAfterOneReborn = 
