@@ -85,8 +85,8 @@ public class VisualGraphBuilder
         string node2RewardsString = node2Rewards == "" ? "" : " Rewards: " + node2Rewards;
         string seperator2 = node2RewardsString != "" || node2RequirementString != "" ? " | " : "";
 
-        node1.LabelText = gate.Name + seperator1 + $"{node1RequirementString} {node1RewardsString}";
-        node2.LabelText = gate.LinkedFogGate.Name + seperator2 + $"{node2RequirementString} {node2RewardsString}";
+        node1.LabelText = gate.MapName.Name + ": " + gate.Name + seperator1 + $"{node1RequirementString} {node1RewardsString}";
+        node2.LabelText = gate.LinkedFogGate.MapName.Name + ": " +  gate.LinkedFogGate.Name + seperator2 + $"{node2RequirementString} {node2RewardsString}";
 
         if (gate == FogGates.GateAfterIosefkasClinicToClinic) node1.Attr.FillColor = MsaglColor.Blue;
 
