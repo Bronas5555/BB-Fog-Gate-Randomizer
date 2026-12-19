@@ -33,6 +33,7 @@ public class GameScaler
     {
         SetupParams();
         maxDepth = TreeUtil.GetDepth(startGate);
+        Console.WriteLine("MAX DEPTH: " + maxDepth);
         _startGate = startGate;
         _scaledBosses = new HashSet<ParamBoss>();
         _scaledNpcs = new HashSet<ParamNpc>();

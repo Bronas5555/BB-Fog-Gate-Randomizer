@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using BB_Fog_Gate_Randomizer.Randomizer.Fog;
 
 namespace BB_Fog_Gate_Randomizer.Randomizer.Util;
@@ -8,24 +9,27 @@ public class TreeUtil
 {
     public static int GetDepth(FogGate startGate)
     {
-        return GetDepth(startGate, new HashSet<FogGate>());
-    }
+        Queue<FogGate> queue = new();
+        queue.Enqueue(startGate);
 
-    private static int GetDepth(FogGate gate, HashSet<FogGate> path)
-    {
-        if (gate == null) return 0;
-
-        if (!path.Add(gate)) return 0;
-
+        Dictionary<FogGate, int> depths = new Dictionary<FogGate, int>();
+        depths[startGate] = 0;
         int maxDepth = 0;
-
-        foreach (var child in gate.LinkedFogGate.WalkNeighbours)
+        while (queue.Count > 0)
         {
-            maxDepth = Math.Max(maxDepth, GetDepth(child, path));
+            FogGate current = queue.Dequeue();
+            FogGate linked = current.LinkedFogGate;
+            if (depths.ContainsKey(linked)) continue;
+            depths[linked] = depths[current] + 1;
+            
+            foreach (var neighbour in linked.WalkNeighbours)
+            {
+                depths[neighbour] = depths[linked];
+                queue.Enqueue(neighbour);
+            }
         }
 
-        path.Remove(gate);
-        
-        return 1 + maxDepth;
+        return depths.Values.MaxBy(x => x);
     }
+    
 }
