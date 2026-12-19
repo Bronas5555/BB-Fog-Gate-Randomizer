@@ -9,3 +9,5 @@ MPG Hypogean Goal Cave to Darkbeast Paarl, towards Darkbeast Paarl Warp doesn't 
 Cstle Cainhurst Warp isn't repetable
 
 Live tracker doesn't work anymore
+
+Mod Location doesn't work on Windows(Space Sign Problems?)
