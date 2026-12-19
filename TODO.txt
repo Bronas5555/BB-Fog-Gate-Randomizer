@@ -6,6 +6,6 @@ Integrate Snatcher Warps. Needs Blood Starved beast Dead, but becomes unavailabl
 
 MPG Hypogean Goal Cave to Darkbeast Paarl, towards Darkbeast Paarl Warp doesn't work
 
-Witch of Hemwick Gates dissapear after defeat
-
 Cstle Cainhurst Warp isn't repetable
+
+Live tracker doesn't work anymore
