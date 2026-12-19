@@ -326,19 +326,19 @@ $Event(12201800, Default, function() {
         ForceCharacterDeath(2200800, false);
         ChangeCharacterEnableState(2200801, Disabled);
         ForceCharacterDeath(2200801, false);
-        DeactivateObject(2201800, Disabled);
-        DeactivateObject(2201801, Disabled);
-        DeleteMapSFX(2203800, true);
-        DeleteMapSFX(2203801, true);
+        //DeactivateObject(2201800, Disabled);
+        //DeactivateObject(2201801, Disabled);
+        //DeleteMapSFX(2203800, true);
+        //DeleteMapSFX(2203801, true);
         EndEvent();
     }
 L0:
     WaitFor(CharacterDead(2200800) && CharacterDead(2200801));
     DisplayBanner(TextBannerType.DemonKilled);
-    DeactivateObject(2201800, Disabled);
-    DeactivateObject(2201801, Disabled);
-    DeleteMapSFX(2203800, true);
-    DeleteMapSFX(2203801, true);
+    //DeactivateObject(2201800, Disabled);
+    //DeactivateObject(2201801, Disabled);
+    //DeleteMapSFX(2203800, true);
+    //DeleteMapSFX(2203801, true);
     SetLockcamSlotNumber(22, 0, 0);
     WaitFixedTimeSeconds(3);
     HandleBossDefeat(2200800);
