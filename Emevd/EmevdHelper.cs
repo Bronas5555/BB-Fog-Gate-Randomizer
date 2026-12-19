@@ -111,7 +111,8 @@ public class EmevdHelper
         int spawnPointEntityId)
     {
         int eventId = int.Parse("7" + interactionEntityId.ToString().Substring(1));
-        return ($"$Event({eventId}, Default, function() {{\n" + 
+        return ($"$Event({eventId}, Default, function() {{\n" +
+                $"   WaitFor(EventFlag(12204020));" + //Carriage has appeared flag
                 $"   WaitFor(PlayerHasItem(ItemType.Goods, 4003) && !CharacterDead(2201310) && ActionButtonInArea(2200010, {interactionEntityId}));\n" +
                 $"   WaitFixedTimeFrames(1);" +
                 $"   PlayCutsceneToPlayer(22000040, CutscenePlayMode.Skippable, 10000);" +

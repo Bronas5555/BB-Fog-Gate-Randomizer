@@ -93,7 +93,7 @@ $Event(0, Default, function() {
     $InitializeEvent(0, 12200121);
     $InitializeEvent(0, 12200124);
     $InitializeEvent(0, 12200130);
-    $InitializeEvent(0, 12200131);
+    //$InitializeEvent(0, 12200131);
     $InitializeEvent(0, 12200132);
     $InitializeEvent(0, 12200150, 2200261, 2202660);
     $InitializeEvent(1, 12200150, 2200250, 2202661);
@@ -1166,21 +1166,22 @@ $Event(12200124, Default, function() {
     RestartEvent();
 });
 
+//A carriage appears.
 // 馬車が登場
 $Event(12200130, Restart, function() {
-    ChangeCharacterEnableState(2201310, Disabled);
-    DeactivateObject(2201300, Disabled);
-    SetCharacterHPBarDisplay(2201310, Disabled);
-    EndIf(EventFlag(12507810));
-    if (!ThisEvent()) {
-        WaitFor(
+    ChangeCharacterEnableState(2201310, Disabled); //Dissable Carriage
+    DeactivateObject(2201300, Disabled); //Dissable Charriage Object
+    SetCharacterHPBarDisplay(2201310, Disabled); //Dissable Carriage HP Bar
+    //EndIf(EventFlag(12507810)); //End if Event Flag, not sure what this is, not set on this map, probably to prevent carriage appearing after already taken
+    if (!ThisEvent()) { //This Event hasn't run before
+        WaitFor( //Wait For Player to have Summons, Eye Collector Dead, Player at "statue"
             PlayerHasItem(ItemType.Goods, 4003) && EventFlag(12201800) && InArea(10000, 2202410));
         SetEventFlag(9180, ON);
         WaitFixedTimeFrames(1);
-        PlayCutsceneToPlayer(22000030, CutscenePlayMode.Skippable, 10000);
+        PlayCutsceneToPlayer(22000030, CutscenePlayMode.Skippable, 10000); //Carriage Appears Cutscene
         WaitFixedTimeFrames(1);
         SetEventFlag(9180, OFF);
-        SetEventFlag(12204020, ON);
+        SetEventFlag(12204020, ON); //Carriage is there flag ON
     }
 L0:
     ChangeCharacterEnableState(2201310, Enabled);
@@ -1188,18 +1189,20 @@ L0:
     SetCharacterHPBarDisplay(2201310, Disabled);
 });
 
+//Carriage Warp
 // 馬車ワープ
-$Event(12200131, Restart, function() {
-    EndIf(EventFlag(12507810));
-    WaitFor(EventFlag(12200130) && !CharacterDead(2201310) && ActionButtonInArea(2200010, 2201300));
-    SetEventFlag(9180, ON);
-    WaitFixedTimeFrames(1);
-    PlayCutsceneToPlayer(22000040, CutscenePlayMode.Skippable, 10000);
-    WaitFixedTimeFrames(1);
-    SetEventFlag(9180, OFF);
-    WarpPlayerToRespawnPoint(2502959);
-});
+//$Event(12200131, Restart, function() {
+    //EndIf(EventFlag(12507810));
+    //WaitFor(EventFlag(12200130) && !CharacterDead(2201310) && ActionButtonInArea(2200010, 2201300));
+    //SetEventFlag(9180, ON);
+    //WaitFixedTimeFrames(1);
+    //PlayCutsceneToPlayer(22000040, CutscenePlayMode.Skippable, 10000);
+    //WaitFixedTimeFrames(1);
+    //SetEventFlag(9180, OFF);
+    //WarpPlayerToRespawnPoint(2502959);
+//});
 
+//Determine whether the carriage horse is killed.
 // 馬車馬を殺害判定
 $Event(12200132, Restart, function() {
     EndIf(EventFlag(12507810));
@@ -1207,6 +1210,8 @@ $Event(12200132, Restart, function() {
     SetEventState(12200131, 0, EventEndType.End);
 });
 
+//Probably relocates enemies, that are to close to carriage
+//Enemy warps when carriage appears_XX
 // 馬車出現時敵ワープ_XX
 $Event(12200150, Restart, function(chrEntityId, entityId) {
     EndIf(EventFlag(12200130));
