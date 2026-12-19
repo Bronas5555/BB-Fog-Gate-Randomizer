@@ -14,7 +14,7 @@ public class AppSettings
     public AppSettings()
     {
         WinePrefixPath = "";
-        GeneratedModLocation = "./Fog Gate Randomizer/Fog Gate Randomizer/";
+        GeneratedModLocation = "./Fog Gate Randomizer/";
     }
     
 }
