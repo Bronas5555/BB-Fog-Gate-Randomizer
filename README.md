@@ -11,7 +11,7 @@ See [Features](https://github.com/Bronas5555/BB-Fog-Gate-Randomizer/blob/main/Fe
 
 ## Installation
 #### Step 0: Prerequisites
-This tutorial assumes you already have Bloodborne set up with either [bbport](https://github.com/deadinside28/bloodborne_pc) or BB_Launcher. bbport is recommended.
+This tutorial assumes you already have Bloodborne set up with either [bbport](https://github.com/deadinside28/bloodborne_pc) or [BB_Launcher](https://github.com/rainmakerv3/BB_Launcher). bbport is recommended.
 #### Step 1: Downloading the Randomizer and its dependencies
 Download the Randomizer app from the [Releases page](https://github.com/Bronas5555/BB-Fog-Gate-Randomizer/releases).
 To function, the Randomizer needs the app [DarkScript3](https://github.com/AinTunez/DarkScript3/releases).
