@@ -95,6 +95,7 @@ Seed: -434454074
 ## Gallery
 ![Randomizer Application](https://github.com/Bronas5555/BB-Fog-Gate-Randomizer/blob/main/GitHubAssets/Screenshot%20from%202026-08-31%2019-34-01.png?raw=true)
 ![Randomized Warp Example](https://github.com/Bronas5555/BB-Fog-Gate-Randomizer/blob/main/GitHubAssets/Warp.gif?raw=true)
+![Randomizer Application v0.1.0](https://github.com/Bronas5555/BB-Fog-Gate-Randomizer/blob/9f9610cfb4800fc996d0852431ca0754dcdc853e/GitHubAssets/Randomizer_Application_v0.1.0.png)
 
 ## Credits and Thanks
 #### Development Apps
