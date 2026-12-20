@@ -13,12 +13,12 @@ public static class FogGates
     //m22_00_00_00 Hemwick Charnel Lane (7)
     public static FogGate WitchOfHemwickArenaEntrance = new FogGate("Witch of Hemwick Arena Entrance", 2270000, 2271800, [], [Requirements.WitchOfHemwickDefeated], Maps.HemwickCharnelLane, WarpEventType.FogGateEventFlag, 12201800, [Bosses.WitchofHemwick1, Bosses.WitchofHemwick2, Bosses.WitchOfHemwickAdd1, Bosses.WitchOfHemwickAdd2, Bosses.WitchOfHemwickAdd3]);
     public static FogGate WitchOfHemwickArenaExit = new FogGate("Witch of Hemwick Arena Exit", 2270001, 2271801, [], [Requirements.WitchOfHemwickDefeated], Maps.HemwickCharnelLane, WarpEventType.FogGateEventFlag, 12201800,  [Bosses.WitchofHemwick1, Bosses.WitchofHemwick2, Bosses.WitchOfHemwickAdd1, Bosses.WitchOfHemwickAdd2, Bosses.WitchOfHemwickAdd3]);
-    public static FogGate WitchOfHemwickEntrance = new FogGate("Witch of Hemwick Entrance", 2270002, 2201800, [], [Requirements.TonsilStoneObtained], Maps.HemwickCharnelLane);
+    public static FogGate WitchOfHemwickEntrance = new FogGate("Witch of Hemwick Entrance", 2270002, 2201800, [], [Requirements.RedLanternWindowAccessible], Maps.HemwickCharnelLane);
     public static FogGate WitchOfHemwickExit = new FogGate("Witch of Hemwick Exit", 2270003, 2201801, [], [], Maps.HemwickCharnelLane);
     public static FogGate WarpToCastleCainhurst = 
         new FogGate("Warp to Castle Cainhurst", 2270004, 2201300,
             [Requirements.CainhurstSummons, Requirements.WitchOfHemwickDefeated], 
-            [Requirements.TonsilStoneObtained], 
+            [Requirements.RedLanternWindowAccessible], 
             Maps.HemwickCharnelLane, WarpEventType.CastleCainhurtsWarp);
     public static FogGate MPGHemwickCharnelLaneHemwick = 
         new FogGate("MPG At Door Entrance Hemwick Charnel Lane towards Hemwick.", 2270005, 2201999, Maps.HemwickCharnelLane);
@@ -37,27 +37,27 @@ public static class FogGates
     public static FogGate OldYharnamMPGToOldYharnam = new FogGate("Old Yharnam MPG To Old Yharnam", 2300999, 2301998, Maps.OldYharnam);
     
     //m24_00_00_01 Cathedral Ward (11)
-    public static FogGate CathedralWardMPGToCathedralWard = new FogGate("Cathedral Ward MPG To Cathedral Ward", 2407999, 2471999, [], [Requirements.TonsilStoneObtained], Maps.CathedralWard);
+    public static FogGate CathedralWardMPGToCathedralWard = new FogGate("Cathedral Ward MPG To Cathedral Ward", 2407999, 2471999, [], [Requirements.RedLanternWindowAccessible], Maps.CathedralWard);
     public static FogGate CathedralWardMPGToGascoigne = new FogGate("Cathedral Ward MPG To Gascoigne", 2407998, 2401999, Maps.CathedralWard);
     public static FogGate VicarAmeliaArenaEntrance = new FogGate("Vicar Amelia Arena Entrance", 2407997, 2471800, [], [Requirements.VicarAmeliaDefeated], Maps.CathedralWard, WarpEventType.FogGateEventFlag, 12401800, [Bosses.VicarAmelia]);
-    public static FogGate VicarAmeliaEntrance = new FogGate("Vicar Amelia Entrance", 2407996, 2401800, [Requirements.InnerCathedralWardAccess], [Requirements.TonsilStoneObtained], Maps.CathedralWard);
+    public static FogGate VicarAmeliaEntrance = new FogGate("Vicar Amelia Entrance", 2407996, 2401800, [Requirements.InnerCathedralWardAccess], [Requirements.RedLanternWindowAccessible], Maps.CathedralWard);
     public static FogGate MPGBeforeOldYharnamLanternTowardsOldYharnam =
         new FogGate("MPG Before Old Yharnam Lantern Towards Old Yharnam", 2407994, 2401997, Maps.CathedralWard);
     public static FogGate MPGBeforeOldYharnamLanternTowardsCathedralWard =
         new FogGate("MPG Before Old Yharnam Lantern Towards Cathedral Ward", 2407995, 2471997, [], [], Maps.CathedralWard);
     public static FogGate MPGBeforeSacrificalConnectionChurchCathedralWard = 
-        new FogGate("MPG before Church Before Yahar'gul towards Cathedral Ward", 2407993, 2471996, [Requirements.InnerCathedralWardAccess], [Requirements.TonsilStoneObtained, Requirements.InnerCathedralWardAccess], Maps.CathedralWard);
+        new FogGate("MPG before Church Before Yahar'gul towards Cathedral Ward", 2407993, 2471996, [Requirements.InnerCathedralWardAccess], [Requirements.RedLanternWindowAccessible, Requirements.InnerCathedralWardAccess], Maps.CathedralWard);
     public static FogGate MPGBeforeSacrificalConnectionChurchChurch = 
         new FogGate("MPG before Church Before Yahar'gul towards Church", 2407992, 2401996, [], [], Maps.CathedralWard);
     public static FogGate MPGInfrontHemwickCharnelLaneCathedralWard = 
-        new FogGate("MPG Infront Hemwick Charnel Lane, towards Cathedral Ward", 2407991, 2471995, [Requirements.InnerCathedralWardAccess], [Requirements.TonsilStoneObtained, Requirements.InnerCathedralWardAccess], Maps.CathedralWard);
+        new FogGate("MPG Infront Hemwick Charnel Lane, towards Cathedral Ward", 2407991, 2471995, [Requirements.InnerCathedralWardAccess], [Requirements.RedLanternWindowAccessible, Requirements.InnerCathedralWardAccess], Maps.CathedralWard);
     public static FogGate MPGInfrontHemwickCharnelLaneHemwick = 
         new FogGate("MPG Infront Hemwick Charnel Lane, towards Hemwick Charnel Lane", 2407990, 2401995, Maps.CathedralWard);
     public static FogGate WarpToOldHuntersDLC = new FogGate("Warp to Old Hunters DLC", 2407989, 2401994, [Requirements.VicarAmeliaDefeated], [], Maps.CathedralWard, WarpEventType.DLCWarp);
     
     //m24_01_00_01 Central Yaharnam (8)
     public static FogGate GascoigneArenaEntrance = new FogGate("Gascoigne Arena Entrance", 2490998, 2491810, Maps.CentralYharnam, WarpEventType.FogGateEventFlag, 12411800, [Bosses.Gascoigne1, Bosses.Gascoigne2]);
-    public static FogGate GascoigneEntrance = new FogGate("Gascoigne Entrance", 2490999, 2411810, [], [Requirements.TonsilStoneObtained], Maps.CentralYharnam);
+    public static FogGate GascoigneEntrance = new FogGate("Gascoigne Entrance", 2490999, 2411810, [], [Requirements.RedLanternWindowAccessible], Maps.CentralYharnam);
     public static FogGate GascoigneArenaExitMPG = 
         new FogGate("Gascoigne Arena Exit MPG", 2491010, 2491820, Maps.CentralYharnam);
     public static FogGate GascoigneExitMPG = 
@@ -65,9 +65,9 @@ public static class FogGates
     public static FogGate GateAfterIosefkasClinicToClinic =
         new FogGate("Metal Gate after Iosefkas Clinic Clinic Side", 2491030, 2491811, Maps.CentralYharnam);
     public static FogGate GateAfterIosefkasClinicToFirstLamp =
-        new FogGate("Metal Gate after Iosefkas Clinic Towards First Lamp", 2491031, 2491812, [], [Requirements.TonsilStoneObtained], Maps.CentralYharnam);
+        new FogGate("Metal Gate after Iosefkas Clinic Towards First Lamp", 2491031, 2491812, [], [Requirements.RedLanternWindowAccessible], Maps.CentralYharnam);
     public static FogGate ClericBeastArenaEntrance = new FogGate("Cleric Beast Arena Entrance", 2490997, 2417800, [], [Requirements.HunterChiefEmblem], Maps.CentralYharnam, WarpEventType.FogGateEventFlag, 12411700, [Bosses.ClericBeast1, Bosses.ClericBeast2]);
-    public static FogGate ClericBeastEntrance = new FogGate("Cleric Beast Entrance", 2490996, 2411800, [], [Requirements.TonsilStoneObtained], Maps.CentralYharnam);
+    public static FogGate ClericBeastEntrance = new FogGate("Cleric Beast Entrance", 2490996, 2411800, [], [Requirements.RedLanternWindowAccessible], Maps.CentralYharnam);
 
     //m24_02_00_01 Upper Cathedral Ward (8)
     public static FogGate MPGUpperCathedralWardUpper = 
@@ -104,15 +104,15 @@ public static class FogGates
     
     //m27_00_00_01 Forbidden Woods (8)
     public static FogGate ShadowsOfYharnamArenaEntrance = new FogGate("Shadows of Yharnam Arena Entrance", 2700998, 2701802, [], [], Maps.ForbiddenWoods, WarpEventType.FogGateEventFlag, 12701800, [Bosses.ShadowOfYharnam1, Bosses.ShadowOfYharnam2, Bosses.ShadowOfYharnam3]);
-    public static FogGate ShadowsOfYharnamEntrance      = new FogGate("Shadows of Yharnam Entrance", 2700997, 2701800, [], [Requirements.ForbiddenWoodsAccess, Requirements.TonsilStoneObtained], Maps.ForbiddenWoods);
+    public static FogGate ShadowsOfYharnamEntrance      = new FogGate("Shadows of Yharnam Entrance", 2700997, 2701800, [], [Requirements.ForbiddenWoodsAccess, Requirements.RedLanternWindowAccessible], Maps.ForbiddenWoods);
     public static FogGate ShadowsOfYharnamArenaExit = new FogGate("Shadows of Yharnam Arena Exit", 2700996, 2701803, [], [], Maps.ForbiddenWoods, WarpEventType.FogGateEventFlag, 12701800, [Bosses.ShadowOfYharnam1, Bosses.ShadowOfYharnam2, Bosses.ShadowOfYharnam3]);
     public static FogGate ShadowsOfYharnamExit      = new FogGate("Shadows of Yharnam Exit", 2700995, 2701801, Maps.ForbiddenWoods);
     public static FogGate MPGWoodsEntranceToWoods = 
-        new FogGate("MPG at Beginning of Forbidden Woods, towards Woods", 2700994, 2707999, [], [Requirements.ForbiddenWoodsAccess, Requirements.TonsilStoneObtained], Maps.ForbiddenWoods);
+        new FogGate("MPG at Beginning of Forbidden Woods, towards Woods", 2700994, 2707999, [], [Requirements.ForbiddenWoodsAccess, Requirements.RedLanternWindowAccessible], Maps.ForbiddenWoods);
     public static FogGate MPGWoodsEntranceToYharnam = 
         new FogGate("MPG at Beginning of Forbidden Woods, towards Yharnam", 2700993, 2701999, [Requirements.InnerCathedralWardAccess], [],Maps.ForbiddenWoods);
     public static FogGate MPGCaveToIosefkasClinicWoods = 
-        new FogGate("MPG Cave to Iosefkas Clinic, towards Woods", 2700992, 2701998, [], [Requirements.ForbiddenWoodsAccess, Requirements.TonsilStoneObtained], Maps.ForbiddenWoods);
+        new FogGate("MPG Cave to Iosefkas Clinic, towards Woods", 2700992, 2701998, [], [Requirements.ForbiddenWoodsAccess], Maps.ForbiddenWoods);
     public static FogGate MPGCaveToIosefkasClinicCave = 
         new FogGate("MPG Cave to Iosefkas Clinic, towards Cave", 2700991, 2707998, [], [Requirements.CainhurstSummons], Maps.ForbiddenWoods);
     
@@ -133,7 +133,7 @@ public static class FogGates
         new FogGate("Warp to Nightmare of Mensis, after One Reborn", 2800994, 2801500, Maps.YahargulUnseenVillage);
     //Doesn't actually have interactionEntity, but needs to be set anyway, as eventID is generated from it
     public static FogGate WarpToLectureBuildingLesserAmygdala = 
-        new FogGate("Warp to Lecture Building, Lesser Amygdala", 2800989, 2801501, [Requirements.TonsilStoneObtained], [], Maps.YahargulUnseenVillage, WarpEventType.TonsilStoneWarp); 
+        new FogGate("Warp to Lecture Building, Lesser Amygdala", 2800989, 2801501, [Requirements.RedLanternWindowAccessible, Requirements.ForbiddenWoodsAccess], [], Maps.YahargulUnseenVillage, WarpEventType.TonsilStoneWarp); 
     
     //m32_00_00_01 Byrgenwerth (8)
     public static FogGate MPGBeginningByrgenwerthWoods = 

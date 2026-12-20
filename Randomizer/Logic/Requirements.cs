@@ -12,8 +12,8 @@ public class Requirements
         new Requirement(RequirementType.BossDefeated, "VicarAmeliaDefeated");
     public static readonly Requirement ForbiddenWoodsAccess = 
         new Requirement(RequirementType.WorldState, "ForbiddenWoodsAccess");
-    public static readonly Requirement TonsilStoneObtained = 
-        new Requirement(Items.TonsilStone, [ForbiddenWoodsAccess], RequirementLogicType.AND);
+    public static readonly Requirement RedLanternWindowAccessible = 
+        new Requirement(RequirementType.WorldState, "RedLanternWindowAccessible");
     public static readonly Requirement WitchOfHemwickDefeated = 
         new Requirement(RequirementType.WorldState, "WitchOfHemwickDefeated");
     public static readonly Requirement EyePendant = 

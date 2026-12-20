@@ -18,9 +18,9 @@ public class PlayerState
         DefeatedBosses = new HashSet<string>(other.DefeatedBosses);
     }
 
-    public void Collect(FogGate gate)
+    public void Collect(List<Requirement> requirements)
     {
-        foreach (var item in gate.Rewards)
+        foreach (var item in requirements)
         {
             switch (item.Type)
             {
@@ -28,8 +28,9 @@ public class PlayerState
                 case RequirementType.BossDefeated : DefeatedBosses.Add(item.Value); break;
                 case RequirementType.WorldState : WorldStates.Add(item.Value); break;
             }
-        }
+            Collect(item.AdditionalRequirements);
             
+        }
     }
 
     public PlayerState Clone()

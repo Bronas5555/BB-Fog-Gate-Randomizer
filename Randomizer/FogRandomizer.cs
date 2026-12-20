@@ -67,7 +67,7 @@ public class FogRandomizer
            
            discovered.Add(randomDestination);
            
-           playerState.Collect(randomDestination);
+           playerState.Collect(randomDestination.Rewards);
            
            foreach (var neighbour in randomDestination.WalkNeighbours)
            {
@@ -79,7 +79,7 @@ public class FogRandomizer
                {
                    if (!discovered.Contains(neighbour))
                    {
-                       playerState.Collect(neighbour);
+                       playerState.Collect(neighbour.Rewards);
                        
                        queue.Enqueue(neighbour);
                        _unusedGates.Remove(neighbour);
@@ -98,7 +98,7 @@ public class FogRandomizer
                         Console.WriteLine("Valid tree");
                         if (!discovered.Contains(neighbour))
                         {
-                            playerState.Collect(neighbour);
+                            playerState.Collect(neighbour.Rewards);
                             queue.Enqueue(neighbour);
                             discovered.Add(neighbour);
                             _unusedGates.Remove(neighbour);

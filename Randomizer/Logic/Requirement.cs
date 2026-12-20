@@ -9,60 +9,77 @@ public class Requirement
 
     public Item Item { get; }
     public string Value { get; }
-    private RequirementLogicType _logicType;
+    public RequirementLogicType? LogicType;
 
-    private List<Requirement> _additionalRequirements;
+    public List<Requirement> AdditionalRequirements;
     
     public Requirement(Item item)
     {
         Type = RequirementType.Item;
         Item = item;
-        _additionalRequirements = new();
+        LogicType = null;
+        AdditionalRequirements = new();
     }
     public Requirement(Item item, List<Requirement> additionalRequirements, RequirementLogicType logicType)
     {
         Type = RequirementType.Item;
         Item = item;
-        _additionalRequirements = additionalRequirements;
-        _logicType = logicType;
+        AdditionalRequirements = additionalRequirements;
+        LogicType = logicType;
     }
     
     public Requirement(RequirementType type, string value)
     {
         Type = type;
         Value = value;
-        _additionalRequirements = new();
+        AdditionalRequirements = new();
+        LogicType = null;
     }
     
     public bool IsMet(PlayerState player)
     {
-        if (_logicType == RequirementLogicType.AND)
+        if (LogicType == null)
         {
             switch(Type)
             {
                 case RequirementType.Item:
-                    return player.Items.Contains(Item) && _additionalRequirements.All(requirement => requirement.IsMet(player));
+                    return player.Items.Contains(Item);
             
                 case RequirementType.BossDefeated:
-                    return player.DefeatedBosses.Contains(Value) && _additionalRequirements.All(requirement => requirement.IsMet(player));
+                    return player.DefeatedBosses.Contains(Value);
             
                 case RequirementType.WorldState:
-                    return player.WorldStates.Contains(Value) && _additionalRequirements.All(requirement => requirement.IsMet(player));
+                    return player.WorldStates.Contains(Value);
             }
             return false;
         }
-        if (_logicType == RequirementLogicType.OR)
+        if (LogicType == RequirementLogicType.AND)
         {
             switch(Type)
             {
                 case RequirementType.Item:
-                    return player.Items.Contains(Item) || _additionalRequirements.Any(requirement => requirement.IsMet(player));
+                    return player.Items.Contains(Item) && AdditionalRequirements.All(requirement => requirement.IsMet(player));
             
                 case RequirementType.BossDefeated:
-                    return player.DefeatedBosses.Contains(Value) || _additionalRequirements.Any(requirement => requirement.IsMet(player));
+                    return player.DefeatedBosses.Contains(Value) && AdditionalRequirements.All(requirement => requirement.IsMet(player));
             
                 case RequirementType.WorldState:
-                    return player.WorldStates.Contains(Value) || _additionalRequirements.Any(requirement => requirement.IsMet(player));
+                    return player.WorldStates.Contains(Value) && AdditionalRequirements.All(requirement => requirement.IsMet(player));
+            }
+            return false;
+        }
+        if (LogicType == RequirementLogicType.OR)
+        {
+            switch(Type)
+            {
+                case RequirementType.Item:
+                    return player.Items.Contains(Item) || AdditionalRequirements.Any(requirement => requirement.IsMet(player));
+            
+                case RequirementType.BossDefeated:
+                    return player.DefeatedBosses.Contains(Value) || AdditionalRequirements.Any(requirement => requirement.IsMet(player));
+            
+                case RequirementType.WorldState:
+                    return player.WorldStates.Contains(Value) || AdditionalRequirements.Any(requirement => requirement.IsMet(player));
             }
             return false;
         }
@@ -79,13 +96,13 @@ public class Requirement
             case RequirementType.WorldState: result += Value; break;
         }
 
-        foreach (var additionalRequirement in _additionalRequirements)
+        foreach (var additionalRequirement in AdditionalRequirements)
         {
-            if (_logicType == RequirementLogicType.AND)
+            if (LogicType == RequirementLogicType.AND)
             {
                 result += " and " + additionalRequirement.ToString();
             }
-            else if (_logicType == RequirementLogicType.OR)
+            else if (LogicType == RequirementLogicType.OR)
             {
                 result += " or " + additionalRequirement.ToString();
             }
