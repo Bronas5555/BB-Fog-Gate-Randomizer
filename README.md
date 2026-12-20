@@ -7,7 +7,7 @@ This Randomizer isn't finished yet. Softlocks, Bugs and Glitches will occur. If 
 Fog Gates are permanent now and traversing them sends you to another randomly chosen Fog Gate. The warps are static, meaning they don't change. Traversing Gate A will always send you to Gate B and traversing back through Gate B will send you back to Gate A.
 
 ## Features
-See [Features)(https://github.com/Bronas5555/BB-Fog-Gate-Randomizer/blob/main/Features.md)
+See [Features](https://github.com/Bronas5555/BB-Fog-Gate-Randomizer/blob/main/Features.md)
 
 ## Installation
 #### Step 0: Prerequisites
