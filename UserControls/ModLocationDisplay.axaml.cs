@@ -2,6 +2,7 @@ using System.IO;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
+using BB_Fog_Gate_Randomizer.Settings;
 
 namespace BB_Fog_Gate_Randomizer.UserControls;
 
@@ -12,6 +13,7 @@ public partial class ModLocationDisplay : UserControl
     {
         InitializeComponent();
         Instance = this;
+        SetModLocationDisplay(SettingsManager.GetModLocationPath());
     }
 
     public void SetModLocationDisplay(string location)
