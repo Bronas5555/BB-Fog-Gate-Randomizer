@@ -1,9 +1,7 @@
+Cstle Cainhurst Warp isn't repetable
+
 Lecture Building add warp OBJs (Processed)
 
 Integrate Snatcher Warps. Needs Blood Starved beast Dead, but becomes unavailable after killing Rom
 
-Cstle Cainhurst Warp isn't repetable
-
 Live tracker doesn't work anymore
-
-Mod Location doesn't work on Windows(Space Sign Problems?)
