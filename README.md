@@ -99,7 +99,7 @@ Along with the text based Spoiler Logs, every generated seed also comes with a g
 ![Randomized Warp Example](https://github.com/Bronas5555/BB-Fog-Gate-Randomizer/blob/main/GitHubAssets/Warp.gif?raw=true)
 ![Randomizer Application v0.1.0](https://github.com/Bronas5555/BB-Fog-Gate-Randomizer/blob/9f9610cfb4800fc996d0852431ca0754dcdc853e/GitHubAssets/Randomizer_Application_v0.1.0.png)
 
-## tools and Software used
+## Tools and Software used
 #### Development Apps
 * [Smithbox](https://github.com/vawser/Smithbox) Amazing Tool for editing and viewing FromSoftware Game Files.
 * [DarkScript3](https://github.com/AinTunez/DarkScript3) Amazing IDE for editing FromSoftware EMEVD Event Scripts.
