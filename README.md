@@ -81,23 +81,25 @@ Seed: -434454074
         ...
 ```
 ### Reading Spoiler Logs
-- < Boss Name> Arena Entrance means inside the Boss Arena at the normal Entrance
-- < Boss Name> Entrance means outside the Boss Arena at the normal Entrance
-- < Boss Name> Arena Exit means inside the Boss Arena fat the Exit
-- < Boss Name> Exit means outside the Boss Arena at the Exit
- - (Reward: < Reward Name> Here an item can be obtained, which unlocks a Fog Gate elsewhere.
- - (Requires: < Name> Here an item is needed, which can be obtained elsewhere.
- - Each fog Gate Name starts whit the Map name it is in. Confusingly, the Lecture Building is contained within the Byrgenwerth Map File.
+- `<Boss Name> Arena Entrance` means inside the Boss Arena at the normal Entrance
+- `<Boss Name> Entrance` means outside the Boss Arena at the normal Entrance
+- `<Boss Name> Arena Exit` means inside the Boss Arena fat the Exit
+- `<Boss Name> Exit` means outside the Boss Arena at the Exit
+ - `Reward: <Reward Name>` Here an item or a game state can be obtained, which are needed for accessing dog gates elsewhere.
+ - `Requires: <Name>` Here an item or game state is needed, which can be obtained elsewhere.
+ - Each fog Gate Name starts whit the Map name it is found in. Confusingly, the Lecture Building is contained within the Byrgenwerth Map File.
  - [Go] Before a Gate Name means you reach this gate by walking from another gate.
  - [Warp] Before a Gate Name means you will be warped here by the gate above.
  - (Loop) at the End of a gate Name means it can be reached from another path. To follow it in the spoiler log, search for the same name in the file. There the path will be expanded.
+
+Along with the text based Spoiler Logs, every generated seed also comes with a graphical representation. These can be read in the same way as the text based ones. Dashed arrows are warps, solid ones are walkable connections.
 
 ## Gallery
 ![Randomizer Application](https://github.com/Bronas5555/BB-Fog-Gate-Randomizer/blob/main/GitHubAssets/Screenshot%20from%202026-08-31%2019-34-01.png?raw=true)
 ![Randomized Warp Example](https://github.com/Bronas5555/BB-Fog-Gate-Randomizer/blob/main/GitHubAssets/Warp.gif?raw=true)
 ![Randomizer Application v0.1.0](https://github.com/Bronas5555/BB-Fog-Gate-Randomizer/blob/9f9610cfb4800fc996d0852431ca0754dcdc853e/GitHubAssets/Randomizer_Application_v0.1.0.png)
 
-## Credits and Thanks
+## tools and Software used
 #### Development Apps
 * [Smithbox](https://github.com/vawser/Smithbox) Amazing Tool for editing and viewing FromSoftware Game Files.
 * [DarkScript3](https://github.com/AinTunez/DarkScript3) Amazing IDE for editing FromSoftware EMEVD Event Scripts.
@@ -108,6 +110,7 @@ Seed: -434454074
 #### Libarys
 * [SoulsFormats](https://github.com/juicermv/SoulsFormats) Easy to use library used to read and edit Param Files
 #### Applications
+* This version of [bbport](https://github.com/deadinside28/bloodborne_pc) as it is available for Linux.
 * [ShadPS4](https://shadps4.net/) for allowing for easy testing for mods and allowing Bloodborne to be run on PC.
 * [BB Launcher](https://github.com/rainmakerv3/BB_Launcher) for making an awesome Launcher and Mod Manager for Bloodborne.
 
