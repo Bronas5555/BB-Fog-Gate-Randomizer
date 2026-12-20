@@ -1,6 +1,8 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using Avalonia.Controls;
+using BB_Fog_Gate_Randomizer.UserControls;
 
 namespace BB_Fog_Gate_Randomizer.Util;
 
@@ -48,8 +50,13 @@ public class FileUtil
     }
     private static void OpenDirectoryInFileManagerLinux(string directory)
     {
-        if(!Directory.Exists(directory))
-            throw new DirectoryNotFoundException(directory);
+        if (!Directory.Exists(directory))
+        {
+            UiUtil.ShowMessageBoxAsync(
+                TopLevel.GetTopLevel(RandomizerControllBar.Instance) as Window, 
+                "Can't find path: " + directory + "Have you run the Randomizer yet?");
+            return;
+        }
 
         ProcessStartInfo psi = new ProcessStartInfo
         {

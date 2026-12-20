@@ -27,8 +27,7 @@ public class DarkScript3
         Console.WriteLine("Started Decompiling");
         ProcessStartInfo psi = LinuxSetupProcessStartInfoWithoutEnviromentVariables();
         
-        psi.Environment.Add("WINEPREFIX", _winePrefixPath);
-        Console.WriteLine("WINEPREFIX: " + _winePrefixPath);
+        if(_winePrefixPath != null) psi.Environment.Add("WINEPREFIX", _winePrefixPath);
         
         string args = $"{DarkScriptExe} " +
                       $"/cmd " +
@@ -70,7 +69,7 @@ public class DarkScript3
         LoadWinePrefixPath();
         ProcessStartInfo psi = LinuxSetupProcessStartInfoWithoutEnviromentVariables();
         
-        psi.Environment.Add("WINEPREFIX", _winePrefixPath);
+        if(_winePrefixPath != "") psi.Environment.Add("WINEPREFIX", _winePrefixPath);
         
         string args = $"{DarkScriptExe} " +
                       $"/cmd " +
@@ -118,7 +117,7 @@ public class DarkScript3
             psi.Environment.Remove(key);
         }
         
-        psi.Environment.Add("WINEPREFIX", _winePrefixPath);
+        if(_winePrefixPath != "") psi.Environment.Add("WINEPREFIX", _winePrefixPath);
         Console.WriteLine(_winePrefixPath);
 
         return psi;
