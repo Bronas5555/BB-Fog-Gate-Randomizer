@@ -454,6 +454,8 @@ $Event(73400010, Default, function() {
     SpawnMapSFX(3403800);
     DeactivateObject(3401801, Enabled); //Exit
     SpawnMapSFX(3403801);
+    
+    SpawnMapSFX(3403804); //Added Warp Back
 });
 
 // Cathedral Ward D_Multi-stage Containment Wall
