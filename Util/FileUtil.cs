@@ -43,7 +43,7 @@ public class FileUtil
             FileName = "explorer.exe",
             UseShellExecute = true
         };
-        psi.ArgumentList.Add(fullPath);
+        psi.Arguments = $"\"{fullPath}\"";
         Process.Start(psi);
     }
     private static void OpenDirectoryInFileManagerLinux(string directory)
