@@ -1170,7 +1170,7 @@ $Event(12200124, Default, function() {
 // 馬車が登場
 $Event(12200130, Restart, function() {
     ChangeCharacterEnableState(2201310, Disabled); //Dissable Carriage
-    DeactivateObject(2201300, Disabled); //Dissable Charriage Object
+    DeactivateObject(2201300, Disabled); //Dissable Charriage Interaction Object
     SetCharacterHPBarDisplay(2201310, Disabled); //Dissable Carriage HP Bar
     //EndIf(EventFlag(12507810)); //End if Event Flag, not sure what this is, not set on this map, probably to prevent carriage appearing after already taken
     if (!ThisEvent()) { //This Event hasn't run before
@@ -1187,6 +1187,7 @@ L0:
     ChangeCharacterEnableState(2201310, Enabled);
     DeactivateObject(2201300, Enabled);
     SetCharacterHPBarDisplay(2201310, Disabled);
+    SetEventFlag(12204020, ON);
 });
 
 //Carriage Warp
