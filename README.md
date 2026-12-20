@@ -7,17 +7,7 @@ This Randomizer isn't finished yet. Softlocks, Bugs and Glitches will occur. If 
 Fog Gates are permanent now and traversing them sends you to another randomly chosen Fog Gate. The warps are static, meaning they don't change. Traversing Gate A will always send you to Gate B and traversing back through Gate B will send you back to Gate A.
 
 ## Features
-* Choose between Gates: Randomize All, or exclude the DLC
-* Allow Boss Fight Escape: Don't require beating the Boss in order to use the Fog Gates in it's arena
-* Scale Bosses: To accommodate the new progression path, scale Boss Damage and HP
-* Scaling Difficulty: Choose between Easy, Normal and Hard scaling
-* Different Win Conditions:
-	* Find and defeat Margo's Wet Nurse in order to access the Gherman fight.
-	* Find and defeat all Bosses in the Game.
-	* Find and defeat all Bosses that are not optional in the normal Game.
-* Save, Load and Share Presets as .json Files.
-* Graphical Spoiler Logs: Text File with the progression path intended by the Randomizer.
-* Tracker: A interactive tracker showing you where to go from the current Fog Gate.
+See [Features)(https://github.com/Bronas5555/BB-Fog-Gate-Randomizer/blob/main/Features.md)
 
 ## Installation
 #### Step 0: Prerequisites
