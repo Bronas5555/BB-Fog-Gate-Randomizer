@@ -296,6 +296,7 @@ $Event(0, Default, function() {
         SetSpEffect(10000, 9120, false);
     }
     $InitializeEvent(0, 12100330);
+    $InitializeEvent(0, 52100000);
 });
 
 // プリコンストラクタ
@@ -429,6 +430,19 @@ L0:
     }
 });
 
+// Opens the Workshop after any lamp has been lit
+$Event(52100000, Default, function() {
+    WaitFor(
+        EventFlag(12105030) || //Yharnam Headstone has any lamp lit
+        EventFlag(12105031) || //Frontier Headstone has any lamp lit
+        EventFlag(12105032) || //Unseed Headstone has any lamp lit
+        EventFlag(12105033) || //Nightmare Headstone has any lamp lit
+        EventFlag(12105034)    //DLC Headstone
+    );
+    SetEventFlag(9403, ON);
+    $InitializeEvent(1, 12100162);
+});
+
 // 初回死亡で拠点に来たポリ劇
 $Event(9401, Default, function() {
     SetNetworkSyncState(Disabled);
@@ -536,6 +550,7 @@ L1:
     SetEventFlag(23, ON);
 });
 
+// If player is trapped inside Workshop
 // はまり対応
 $Event(12100010, Default, function() {
     WaitFor(!EventFlag(9403) && InArea(10000, 2102100));
@@ -985,6 +1000,7 @@ L1:
     IssueShortWarpRequest(2100600, TargetEntityType.Area, 2102311, -1);
 });
 
+// Elderly Community Hub – Facility Opened
 // 拠点老人_建物OPEN
 $Event(12100162, Default, function() {
     if (EventFlag(9403)) {
@@ -3312,5 +3328,3 @@ $Event(12107200, Default, function(eventFlagId, entityId, eventFlagId2) {
     WarpPlayerToRespawnPoint(entityId);
     SetEventFlag(eventFlagId2, ON);
 });
-
-

@@ -340,6 +340,8 @@ $Event(63200010, Default, function() {
     //Warp Back to Lesser Amygdala
     DeactivateObject(3201804, Enabled);
     SpawnMapSFX(7203800);
+    
+    
 });
 
 $Event(13200010, Default, function(objEntityId, animationId, objactEventFlag, objEntityId2, objParameterId) {
