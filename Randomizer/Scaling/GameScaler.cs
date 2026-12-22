@@ -148,7 +148,7 @@ public class GameScaler
         float percentage = (float)depth / maxDepth;
 
         //float scaledPercentage = MathUtil.SCurveFunction(0.15f, 1, percentage);
-        float scaledPercentage = MathUtil.Remap(percentage, 0, 1, 0.25f, 1);
+        float scaledPercentage = MathUtil.Remap(percentage, 0, 1, 0.075f, 1);
         
         float treeTier = scaledPercentage * 14;
         float multiplier = treeTier / boss.ScalingTier;
