@@ -20,6 +20,7 @@
                 HorizontalAlignment="Stretch"
                 Grid.Row="0">
                 <TextBlock
+                    Name="ModLocationLabel"
                     HorizontalAlignment="Center"
                     Text="Mod Location"></TextBlock>
             </Button>
@@ -30,6 +31,7 @@
                 HorizontalAlignment="Stretch">
                 <TextBlock 
                     Text="Wine Prefix"
+                    Name="WinePrefixLabel"
                     HorizontalAlignment="Center"></TextBlock>
             </Button>
             <Button 
@@ -38,6 +40,7 @@
                 Name="TrackerButton"
                 HorizontalAlignment="Stretch">
                         <TextBlock
+                            Name="TrackerLabel"
                             Text="Tracker"
                             HorizontalAlignment="Center"></TextBlock>
                 </Button>
@@ -45,7 +48,12 @@
                     ToolTip.Tip="Opens the Folder containing the Spoiler Logs."
                     Grid.Row="3"
                     HorizontalAlignment="Stretch"
-                    Name="SpoilerLogsButton">Spoiler Logs</Button>
+                    Name="SpoilerLogsButton">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Text="Spoiler Logs"
+                        Name="SpoilerLogLabel"></TextBlock>
+                </Button>
         </Grid>
         <Grid
             ColumnDefinitions="*, *"
@@ -130,6 +138,7 @@
                 HorizontalAlignment="Stretch"
                 Grid.Row="1">
                 <TextBlock
+                    Name="RandomizeLabel"
                     HorizontalAlignment="Center"
                     Text="Randomize"></TextBlock>
             </Button>
@@ -140,6 +149,7 @@
                     HorizontalAlignment="Stretch"
                     Name="GenerateNewSeedButton">
                         <TextBlock
+                            Name="GenerateSeedLabel"
                             Text="Generate new Seed"
                             HorizontalAlignment="Center"></TextBlock>
                 </Button>
@@ -149,6 +159,7 @@
                     Name="OpenModFolderButton"
                     HorizontalAlignment="Stretch">
                     <TextBlock
+                        Name="OpenModFolderLabel"
                         Text="Open Generated Mod Folder"
                         HorizontalAlignment="Center">
                     </TextBlock>

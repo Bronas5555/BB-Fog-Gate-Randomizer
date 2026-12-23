@@ -19,8 +19,8 @@
                             Grid.Column="0"
                             Margin="0 5 0 5"
                             MinWidth="160">
-                            <ComboBoxItem>All Gates</ComboBoxItem>
-                            <ComboBoxItem>All Gates (DLC excluded)</ComboBoxItem>
+                            <ComboBoxItem Name="GateSelectionAll">All Gates</ComboBoxItem>
+                            <ComboBoxItem Name="GateSelectionDlcExcluded">All Gates (DLC excluded)</ComboBoxItem>
                             <!--<ComboBoxItem>Boss Gates Only</ComboBoxItem>-->
                             <!--<ComboBoxItem>Boss Gates Only (DLC excluded)</ComboBoxItem>-->
                         </ComboBox>
@@ -28,6 +28,7 @@
                             ToolTip.Tip="Which gates should be Randomized"
                             Grid.Row="0"
                             Grid.Column="1"
+                            Name="GatePresetLabel"
                             VerticalAlignment="Center"
                             Text="Gates"></TextBlock>
                     
@@ -40,6 +41,7 @@
                             ToolTip.Tip="If enabled doesn't require killing  the boss to use gates inside its arena"
                             Grid.Row="1"
                             Grid.Column="1"
+                            Name="AllowBossFightEscapeLabel"
                             VerticalAlignment="Center"
                             Text="Allow Boss Fight escape"></TextBlock>
                     
@@ -52,6 +54,7 @@
                             VerticalAlignment="Center"
                             Grid.Row="2"
                             Grid.Column="1"
+                            Name="ScaleBossesLabel"
                             ToolTip.Tip="If Bosss Damage / HP should be adjusted based on distance from spawn."
                             Text="Scale Bosses"></TextBlock>
                         <ComboBox
@@ -61,17 +64,21 @@
                             Grid.Row="3"
                             SelectedIndex="1">
                             <ComboBoxItem
+                                Name="ScalingDifficultyEasy"
                                 ToolTip.Tip="Halfs the Bosses base HP and Damage used in scaled HP / Damage calculations."
                                 >Easy</ComboBoxItem>
                             <ComboBoxItem
+                                Name="ScalingDifficultyNormal"
                                 ToolTip.Tip="Uses the Bosses base HP and Damage for scaling."
                                 >Normal</ComboBoxItem>
                             <ComboBoxItem
+                                Name="ScalingDifficultyHard"
                                 ToolTip.Tip="Doubles the Bosses base HP and Damage used in scaled HP / Damage calculations."
                                 >Hard</ComboBoxItem>
                         </ComboBox>
                         <TextBlock
                             Grid.Column="1"
+                            Name="ScalingDifficultyLabel"
                             Grid.Row="3"
                             ToolTip.Tip="The difficulty of Scaling. Controlls the amount of Damage Bosses deal and how much HP they have."
                             VerticalAlignment="Center"
@@ -80,6 +87,7 @@
                         <TextBlock
                             Grid.Column="0"
                             Margin="10"
+                            Name="WinConditionsHeading"
                             Grid.Row="4"
                             Text="--- Win Conditions ---">
                         </TextBlock>
@@ -89,16 +97,20 @@
                             Grid.Row="5"
                             Grid.Column="0">
                             <ComboBoxItem
+                                Name="WinConditionWetNurse"
                                 ToolTip.Tip="Require Defeating Margo's Wet Nurse, in order to access the final Boss."
                                 >Defeat Margo's Wet Nurse</ComboBoxItem>
                             <ComboBoxItem
+                                Name="WinConditionAllBosses"
                                 ToolTip.Tip="Require Defeating all Bosses, in order to access the final Boss."
                                 >Defeat All Bosses</ComboBoxItem>
                             <ComboBoxItem
+                                Name="WinConditionRequired"
                                 ToolTip.Tip="Require Defeating all Bosses, that are mandatory in the normal Game, in order to access the final Boss."
                                 >Defeat All required Bosses</ComboBoxItem>
                         </ComboBox>
                     <TextBlock
+                        Name="WinConditionLabel"
                         Grid.Row="5"
                         Grid.Column="1"
                         ToolTip.Tip="Which Condition the player has to fulfill, in order to be able to fight the final Boss."

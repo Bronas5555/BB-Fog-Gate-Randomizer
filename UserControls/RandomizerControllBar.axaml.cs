@@ -3,14 +3,13 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Markup.Xaml;
 using Avalonia.Platform.Storage;
 using BB_Fog_Gate_Randomizer.AppEnvironment;
 using BB_Fog_Gate_Randomizer.DarkScript3API;
 using BB_Fog_Gate_Randomizer.Emevd;
+using BB_Fog_Gate_Randomizer.Localization;
 using BB_Fog_Gate_Randomizer.Presets;
 using BB_Fog_Gate_Randomizer.Randomizer;
 using BB_Fog_Gate_Randomizer.Randomizer.Fog;
@@ -30,6 +29,8 @@ public partial class RandomizerControllBar : UserControl
     {
         InitializeComponent();
 
+        LoadStrings();
+        
         Instance = this;
         _saveSettings = new List<RandomizerSaveSettings>();
         
@@ -53,6 +54,25 @@ public partial class RandomizerControllBar : UserControl
             WinePrefixButton.IsVisible = false;
         }
     }
+
+    private void LoadStrings()
+    {
+        ModLocationLabel.Text = StringProvider.Strings.ModLocationButton;
+        WinePrefixLabel.Text = StringProvider.Strings.WinePrefixButton;
+        TrackerButton.Content = StringProvider.Strings.TrackerButton;
+        SpoilerLogLabel.Text = StringProvider.Strings.SpoilerLogsButton;
+        
+        PresetFolderButton.Content = StringProvider.Strings.PresetFolderButton;
+        DeletePresetButton.Content = StringProvider.Strings.DeletePresetButton;
+        SavePresetButton.Content = StringProvider.Strings.SavePresetButton;
+        LoadPresetButton.Content = StringProvider.Strings.LoadPresetButton;
+
+        SeedTextBox.PlaceholderText = StringProvider.Strings.SeedLabel;
+        RandomizeLabel.Text = StringProvider.Strings.RandomizeButton;
+        GenerateSeedLabel.Text = StringProvider.Strings.GenerateSeedButton;
+        OpenModFolderButton.Content = StringProvider.Strings.OpenGeneratedModFolderButton;
+    }
+    
 
     private async void ModLocationButton_Click(object? sender, RoutedEventArgs e)
     {
