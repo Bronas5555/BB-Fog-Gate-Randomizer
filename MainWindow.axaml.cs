@@ -9,10 +9,12 @@ namespace BB_Fog_Gate_Randomizer;
 
 public partial class MainWindow : Window
 {
+    public static MainWindow Instance { get; private set; }
     public MainWindow()
     {
         InitializeComponent();
 
+        Instance = this;
 
         Title = StringProvider.Strings.ApplicationName;
 

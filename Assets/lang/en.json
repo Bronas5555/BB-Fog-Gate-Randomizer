@@ -26,5 +26,8 @@
   "RandomizeButton": "Randomize",
   "GenerateSeedButton": "Generate new Seed",
   "OpenGeneratedModFolderButton": "Open Generated Mod Folder",
-  "ModFileLocationLabel": "Saving Generated Mod Files to:"
+  "ModFileLocationLabel": "Saving Generated Mod Files to:",
+  "LanguageChangeRestartQuestion": "To change the language, the app needs to restart. Restart now? If not, the changes will apply after the next manual restart.",
+  "Ok": "Ok",
+  "Cancel": "Cancel"
 }

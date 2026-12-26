@@ -42,7 +42,7 @@ public class SettingsManager
             return;
         }
         _settings = settings;
-        ModLocationDisplay.Instance.SetModLocationDisplay(_settings.GeneratedModLocation);
+        if(ModLocationDisplay.Instance != null) ModLocationDisplay.Instance.SetModLocationDisplay(_settings.GeneratedModLocation);
     }
     
     public static string GetWinePrefixPath()
@@ -64,6 +64,17 @@ public class SettingsManager
     public static void SetGeneratedModLocationPath(string path)
     {
         _settings.GeneratedModLocation = path;
+        Save();
+    }
+    
+    public static string GetLanguage()
+    {
+        Load();
+        return _settings.Language;
+    }
+    public static void SetLanguage(string lang)
+    {
+        _settings.Language = lang;
         Save();
     }
 }

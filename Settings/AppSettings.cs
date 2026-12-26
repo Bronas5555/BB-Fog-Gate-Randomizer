@@ -4,11 +4,13 @@ public class AppSettings
 {
     public string WinePrefixPath;
     public string GeneratedModLocation;
+    public string Language = "en";
 
-    public AppSettings(string winePrefixPath, string generatedModLocation)
+    public AppSettings(string winePrefixPath, string generatedModLocation, string language)
     {
         WinePrefixPath = winePrefixPath;
         GeneratedModLocation = generatedModLocation;
+        Language = language;
     }
 
     public AppSettings()

@@ -3,6 +3,7 @@ using System.Globalization;
 using System.IO;
 using System.Text.Json;
 using Avalonia.Controls;
+using BB_Fog_Gate_Randomizer.Settings;
 using BB_Fog_Gate_Randomizer.UserControls;
 using BB_Fog_Gate_Randomizer.Util;
 
@@ -11,6 +12,7 @@ namespace BB_Fog_Gate_Randomizer.Localization;
 public static class StringProvider
 {
     private static bool isLoaded = false;
+    public static string? SelectedLanguage;
     public static ApplicationStrings Strings
     {
         get
@@ -25,7 +27,17 @@ public static class StringProvider
     {
         if (isLoaded) return;
 
-        string languageCode = CultureInfo.InstalledUICulture.TwoLetterISOLanguageName;
+        SelectedLanguage = SettingsManager.GetLanguage();
+        
+        string languageCode;
+        if (SelectedLanguage == null)
+        {
+            languageCode = CultureInfo.InstalledUICulture.TwoLetterISOLanguageName;
+        }
+        else
+        {
+            languageCode = SelectedLanguage;
+        }
         
         Console.WriteLine("Loading language " + languageCode);
 
@@ -58,5 +70,10 @@ public static class StringProvider
             Strings = loadedStrings;
         }
         isLoaded = true;
+    }
+
+    public static void SetLanguage(string languageCode)
+    {
+        SettingsManager.SetLanguage(languageCode);
     }
 }

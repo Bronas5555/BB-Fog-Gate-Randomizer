@@ -40,4 +40,9 @@ public class ApplicationStrings
     public string OpenGeneratedModFolderButton = "Open Generated Mod Folder";
 
     public string ModFileLocationLabel = "Saving Generated Mod Files to:";
+
+    public string LanguageChangeRestartQuestion = "To change the language, the application needs to restart. Restart now?";
+
+    public string Cancel = "Cancel";
+    public string Ok = "Ok";
 }

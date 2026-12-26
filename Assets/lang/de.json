@@ -26,5 +26,8 @@
   "RandomizeButton": "Randomiziere",
   "GenerateSeedButton": "Generiere neuen Seed",
   "OpenGeneratedModFolderButton": "Öffne generierten Mod Ordner",
-  "ModFileLocationLabel": "Speichere generierte Mod Dateien unter:"
+  "ModFileLocationLabel": "Speichere generierte Mod Dateien unter:",
+  "LanguageChangeRestartQuestion": "Um die Sprache zu wechseln muss die Anwendung neu gestartet werden. Jetzt neu starten? Ansonsten werden die Änderungen beim nächsten manuellen Neustart aktiv.",
+  "Ok": "OK",
+  "Cancel": "Abbrechen"
 }
