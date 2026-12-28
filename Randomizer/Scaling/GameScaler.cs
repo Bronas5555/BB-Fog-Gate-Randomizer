@@ -71,8 +71,8 @@ public class GameScaler
             if (!visitedGates.Add(destination)) continue;
 
             // Scale bosses at the destination
-            if (destination.ParamBosses != null) ScaleGatesBosses(destination.ParamBosses, depth);
-            if(destination.ParamNpcs != null) ScaleGatesNPCs(destination.ParamNpcs, depth);
+            //if (destination.ParamBosses != null) ScaleGatesBosses(destination.ParamBosses, depth);
+            //if(destination.ParamNpcs != null) ScaleGatesNPCs(destination.ParamNpcs, depth);
             
             // Add all gates reachable by walking
             foreach (var neighbour in destination.WalkNeighbours)

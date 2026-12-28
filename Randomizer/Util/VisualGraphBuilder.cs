@@ -90,8 +90,8 @@ public class VisualGraphBuilder
 
         if (gate == FogGates.GateAfterIosefkasClinicToClinic) node1.Attr.FillColor = MsaglColor.Blue;
 
-        if(gate.ParamBosses != null && gate.ParamBosses.Count > 0) node1.Attr.FillColor = MsaglColor.Red;
-        if(gate.LinkedFogGate.ParamBosses != null && gate.LinkedFogGate.ParamBosses.Count > 0) node2.Attr.FillColor = MsaglColor.Red;
+        //if(gate.ParamBosses != null && gate.ParamBosses.Count > 0) node1.Attr.FillColor = MsaglColor.Red;
+        //if(gate.LinkedFogGate.ParamBosses != null && gate.LinkedFogGate.ParamBosses.Count > 0) node2.Attr.FillColor = MsaglColor.Red;
         Edge warpEdge = graph.AddEdge(gate.Name, gate.LinkedFogGate.Name);
         warpEdge.Attr.AddStyle(Style.Dashed);
 

@@ -279,8 +279,18 @@ public partial class RandomizerControllBar : UserControl
         if (RandomizerSettings.Instance.ScaleCheckBox.IsChecked.Value)
         {
             RandomizerProgressWindow.AddLogLine("Scaling Bosses");
-            GameScaler scaler = new GameScaler(randomizer.GetStartGate());
-            scaler.ScaleBosses();
+            //GameScaler scaler = new GameScaler(randomizer.GetStartGate());
+            GameScaler2 scaler = new GameScaler2(randomizer.GetStartGate());
+            try
+            {
+                scaler.Scale();
+                scaler.SaveParams();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+            }
+            
         }
         
         RandomizerProgressWindow.AddLogLine("Recompiling Game Files");

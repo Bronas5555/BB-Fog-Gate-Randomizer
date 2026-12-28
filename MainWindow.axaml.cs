@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using BB_Fog_Gate_Randomizer.AppEnvironment;
 using BB_Fog_Gate_Randomizer.DarkScript3API;
 using BB_Fog_Gate_Randomizer.Localization;
+using BB_Fog_Gate_Randomizer.Randomizer.Scaling;
 using BB_Fog_Gate_Randomizer.Settings;
 
 

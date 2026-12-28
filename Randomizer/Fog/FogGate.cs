@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using BB_Fog_Gate_Randomizer.Emevd;
 using BB_Fog_Gate_Randomizer.Randomizer.Fog;
 using BB_Fog_Gate_Randomizer.Randomizer.Scaling;
+using BB_Fog_Gate_Randomizer.Randomizer.Scaling.EnemyList;
 
 namespace BB_Fog_Gate_Randomizer.Randomizer.Fog;
 
@@ -15,8 +16,7 @@ public class FogGate
     public List<Requirement> Rewards;
     public WarpEventType     WarpEventType;
     public int               RequiredEventFlag;
-    public List<ParamBoss>?  ParamBosses;
-    public List<ParamNpc>?   ParamNpcs;
+    public AreaEnemyList?    AreaEnemyList;
 
     //All Fog Gates which can be reached by walking from this Fog Gate
     //Can still be inaccessible due to Requirements
@@ -32,8 +32,8 @@ public class FogGate
         MapName mapName,
         WarpEventType warpEventType = WarpEventType.FogGate,
         int requiredEventFlag = -1,
-        List<ParamBoss>? paramBosses = null,
-        List<ParamNpc>? paramNpcs = null)
+        AreaEnemyList? areaEnemyList = null
+        )
     {
         Name = name;
         SpawnPointEntityId = spawnPointEntityId;
@@ -42,9 +42,8 @@ public class FogGate
         Rewards = new();
         WarpEventType = warpEventType;
         MapName = mapName;
-        ParamBosses = paramBosses;
         RequiredEventFlag = requiredEventFlag;
-        ParamNpcs = paramNpcs;
+        AreaEnemyList = areaEnemyList;
     }
 
     public FogGate(
@@ -56,8 +55,7 @@ public class FogGate
         MapName mapName,
         WarpEventType warpEventType = WarpEventType.FogGate,
         int requiredEventFlag = -1,
-        List<ParamBoss>? paramBoses = null,
-        List<ParamNpc>? paramNpcs = null)
+        AreaEnemyList? areaEnemyList = null)
     {
         Name = name;
         SpawnPointEntityId = spawnPointEntityId;
@@ -66,9 +64,8 @@ public class FogGate
         Rewards = rewards;
         WarpEventType = warpEventType;
         MapName = mapName;
-        ParamBosses = paramBoses;
         RequiredEventFlag = requiredEventFlag;
-        ParamNpcs = paramNpcs;
+        AreaEnemyList = areaEnemyList;
     }
     
     public bool IsAccessible(PlayerState player)
