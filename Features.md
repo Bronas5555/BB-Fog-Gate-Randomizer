@@ -6,8 +6,10 @@
 ### Allow Boss Fight escape
 If checked, Fog Gates inside Boss Arenas can be used, even if the Boss is still alive. If not checked, the Gates only work after the Boss is defeated.
 
-### Scale Bosses
-If checked, Bosses HP and Attack Damage will be changed, depending on how early they appear.
+### Scale Enemies / Bosses
+If checked, Bosse and Enemy HP and Attack Damage will be changed, depending on how early / late they appear.
+### Scale Blood Echoes
+If checked, The Blood Echoes dropped by enemies and bosses is adjusted based on their scaling.
 ### Scaling Difficulty
 - **Easy**: Halfs Bosses HP and Attack Damage
 - **Normal**: Baseline

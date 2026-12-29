@@ -63,6 +63,7 @@
                         IsChecked="True"
                         Name="ScaleSoulsCheckbox"></CheckBox>
                     <TextBlock
+                        VerticalAlignment="Center"
                         Grid.Row="3"
                         Grid.Column="1"
                         Name="ScaleSoulsLabel"
