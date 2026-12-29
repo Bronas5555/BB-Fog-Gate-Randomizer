@@ -75,14 +75,15 @@ public class GameScaler2
                     }
                 
                     //Scaling HP
-                    _scaledParams[NPC_PARAM_PATH][npcId]["hp"].Value =
-                        GetScaledHp(_originalParams[NPC_PARAM_PATH][npcId], depth, areaScalingTier);
+                    /*_scaledParams[NPC_PARAM_PATH][npcId]["hp"].Value =
+                        GetScaledHp(_originalParams[NPC_PARAM_PATH][npcId], depth, areaScalingTier);*/
                     _scaledParams[NPC_PARAM_PATH][npcId]["getSoul"].Value = GetScaledSouls(npcId, depth, areaScalingTier);
+                    _scaledParams[NPC_PARAM_PATH][npcId]["spEffectID6"].Value = GetScalingSpEffect(npcId, depth);
                     
                     //Console.WriteLine("Scaling HP: " +  _originalParams[NPC_PARAM_PATH][npcId].Name);
 
                     //Getting all Rows belonging to this NpcParamRow
-                    List<PARAM.Row>? behaviorRows =
+                    /*List<PARAM.Row>? behaviorRows =
                         GetAllBehaviorRowsForNpcParamRow(_originalParams[NPC_PARAM_PATH][npcId]);
 
                     if (behaviorRows == null) continue;
@@ -106,7 +107,7 @@ public class GameScaler2
                             {
                                 int bulletId = (int)behaviorRow["refId"].Value;
                                 /*int atkParamNpcId = (int)_originalParams[BULLET_PARAM_PATH][bulletId]["atkId_Bullet"]
-                                    .Value;*/
+                                    .Value;
                                 PARAM bulletParam = _originalParams[BULLET_PARAM_PATH];
                                 PARAM.Row? bulletRow = bulletParam[bulletId];
                                 if (bulletRow == null)
@@ -125,7 +126,7 @@ public class GameScaler2
                                 break;
                             }
                         }
-                    }
+                    }*/
                 }
             }
 
@@ -137,6 +138,37 @@ public class GameScaler2
 
         }
 
+    }
+
+    private int GetScalingSpEffect(int npcId, float depth)
+    {
+        int originalSpEffectId = (int)_originalParams[NPC_PARAM_PATH][npcId]["spEffectID6"].Value;
+
+        if (originalSpEffectId == 0 ||
+            originalSpEffectId == -1 ||
+            originalSpEffectId < 7000 || 
+            (originalSpEffectId > 7030 && originalSpEffectId <= 7455) ||
+            originalSpEffectId > 7488)
+        {
+            Console.WriteLine("[WARNING] " + _originalParams[NPC_PARAM_PATH][npcId].Name + " has unexpected SpEffect " + originalSpEffectId + " in Slot 6");
+            return originalSpEffectId;
+        }
+        
+        depth = Math.Max(0.5f, depth);
+        float progressionPercentage = depth / _maxTreeDepth;
+        
+        int[] spEffectIds = new int[]
+        {
+            7001, 7002, 7003, 7004, 7007, 7006, 7008, 7009, 7010, 7011, 7013, 7014, 7015, 7016, 7017, 7019, 7020, 7021, 7022,
+        };
+        
+        int index = (int)Math.Round(progressionPercentage * (spEffectIds.Length - 1));
+        int scaledSpEffectId = spEffectIds[index];
+
+        
+        Console.WriteLine($"    Scaled Sp Effect ID: {originalSpEffectId} --> {scaledSpEffectId} ({progressionPercentage})");
+        
+        return scaledSpEffectId;
     }
 
     private uint GetScaledSouls(int npcId, float depth, float areaScalingTier)
