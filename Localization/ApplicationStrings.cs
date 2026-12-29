@@ -11,6 +11,7 @@ public class ApplicationStrings
     
     public string AllowBossFightEscapeLabel = "Allow Boss Fight Escape";
     public string ScaleBossesLabel =  "Scale Bosses";
+    public string ScaleBossSoulsLabel = "Scale Blood Echoes";
     
     public string ScalingDifficultyEasy = "Easy";
     public string ScalingDifficultyNormal = "Normal";

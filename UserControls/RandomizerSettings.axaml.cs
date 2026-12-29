@@ -17,6 +17,7 @@ public partial class RandomizerSettings : UserControl
         
         AllowBossFightEscapeLabel.Text = StringProvider.Strings.AllowBossFightEscapeLabel;
         ScaleBossesLabel.Text = StringProvider.Strings.ScaleBossesLabel;
+        ScaleSoulsLabel.Text = StringProvider.Strings.ScaleBossSoulsLabel;
         
         ScalingDifficultyEasy.Content = StringProvider.Strings.ScalingDifficultyEasy;
         ScalingDifficultyNormal.Content = StringProvider.Strings.ScalingDifficultyNormal;
