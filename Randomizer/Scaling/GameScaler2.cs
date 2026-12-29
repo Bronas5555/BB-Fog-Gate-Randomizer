@@ -63,6 +63,12 @@ public class GameScaler2
                     if (processedNpcIds.Contains(npcId)) continue;
                 
                     processedNpcIds.Add(npcId);
+
+                    //If this NpcId is an npc
+                    if (npcId.ToString().Length == 4)
+                    {
+                        ScaleNpc(npcId, depth, areaScalingTier);
+                    }
                 
                     //Scaling HP
                     _scaledParams[NPC_PARAM_PATH][npcId]["hp"].Value =
@@ -143,6 +149,83 @@ public class GameScaler2
         Console.WriteLine($"Scaling {row.Name} ({(uint)row["hp"].Value} --> {newHp}) ({multiplier})");
 
         return (uint)newHp;
+    }
+
+    private void ScaleNpc(int npcId, float depth, float areaScalingTier)
+    {
+        depth = Math.Max(0.5f, depth);
+        float progressionPercentage = depth / _maxTreeDepth;
+        float progressionTier = progressionPercentage * 19;
+        float multiplier = progressionTier / areaScalingTier;
+
+        //------------------------
+        //NPC Stat Scaling
+        //------------------------
+        int strMaxRequirement = 20;
+        int dexMaxRequirement = 20;
+        int magMaxRequirement = 16;
+        int faiMaxRequirement = 20;
+
+        byte vig = (byte)_originalParams[CHARA_INIT_PARAM_PATH][npcId]["baseVit"].Value;
+        byte end = (byte)_originalParams[CHARA_INIT_PARAM_PATH][npcId]["baseEnd"].Value;
+        byte str = (byte)_originalParams[CHARA_INIT_PARAM_PATH][npcId]["baseStr"].Value;
+        byte dex = (byte)_originalParams[CHARA_INIT_PARAM_PATH][npcId]["baseDex"].Value;
+        byte mag = (byte)_originalParams[CHARA_INIT_PARAM_PATH][npcId]["baseMag"].Value;
+        byte fai = (byte)_originalParams[CHARA_INIT_PARAM_PATH][npcId]["baseFai"].Value;
+
+        byte newVig = (byte)(vig * multiplier);
+        byte newEnd = (byte)(end * multiplier);
+        byte newStr = (byte)Math.Max(str * multiplier, strMaxRequirement);
+        byte newDex = (byte)Math.Max(dex * multiplier, dexMaxRequirement);
+        byte newMag = (byte)Math.Max(mag * multiplier, magMaxRequirement);
+        byte newFai = (byte)Math.Max(fai * multiplier, faiMaxRequirement);
+        
+        _scaledParams[CHARA_INIT_PARAM_PATH][npcId]["baseVit"].Value = newVig;
+        _scaledParams[CHARA_INIT_PARAM_PATH][npcId]["baseEnd"].Value = newEnd;
+        _scaledParams[CHARA_INIT_PARAM_PATH][npcId]["baseStr"].Value = newStr;
+        _scaledParams[CHARA_INIT_PARAM_PATH][npcId]["baseDex"].Value = newDex;
+        _scaledParams[CHARA_INIT_PARAM_PATH][npcId]["baseMag"].Value = newMag;
+        _scaledParams[CHARA_INIT_PARAM_PATH][npcId]["baseFai"].Value = newFai;
+
+        //--------------------------------
+        //NPC Weapon Level Scaling
+        //--------------------------------
+
+        Dictionary<string, int> weaponIds = new Dictionary<string, int>();
+        int right1 = (int)_originalParams[CHARA_INIT_PARAM_PATH][npcId]["equip_Wep_Right_GenId"].Value;
+        int right2 = (int)_originalParams[CHARA_INIT_PARAM_PATH][npcId]["equip_Subwep_Right_GenId"].Value;
+        int left1  = (int)_originalParams[CHARA_INIT_PARAM_PATH][npcId]["equip_Wep_Left_GenId"].Value;
+        int left2  = (int)_originalParams[CHARA_INIT_PARAM_PATH][npcId]["equip_Subwep_Left_GenId"].Value;
+        
+        if(right1 != -1) weaponIds.Add("equip_Wep_Right_GenId", right1);
+        if(right2 != -1) weaponIds.Add("equip_Subwep_Right_GenId", right2);
+        if(left1 != -1) weaponIds.Add("equip_Wep_Left_GenId", left1);
+        if(left2 != -1) weaponIds.Add("equip_Subwep_Left_GenId", left2);
+
+        foreach (var pair in weaponIds)
+        {
+            string weaponId = pair.Value.ToString();
+            //Bare Hands
+            if (weaponId == "1000000") continue;
+            if (weaponId.Length < 7)
+            {
+                Console.WriteLine("[WARNING] Character " + _originalParams[CHARA_INIT_PARAM_PATH][npcId].Name + "has unusal Weapon " + weaponId + ", which can't be scaled.");
+                continue;
+            }
+
+            if (int.TryParse(weaponId.Substring(weaponId.Length - 4, 2), out int level))
+            {
+                int newLevel = (int)Math.Clamp(Math.Round(level * multiplier), 0, 10);
+
+                string weaponIdBase = weaponId.Substring(0, weaponId.Length - 4);
+                string newWeaponIdString = weaponIdBase + (newLevel * 100).ToString("0000");
+                int newWeaponId = int.Parse(newWeaponIdString);
+                
+                Console.WriteLine("Scaled Weapon for " + _originalParams[CHARA_INIT_PARAM_PATH][npcId].Name + ": " + weaponId + " --> " + newWeaponId + " (" + multiplier + ")");
+
+                _scaledParams[CHARA_INIT_PARAM_PATH][npcId][pair.Key].Value = newWeaponId;
+            }
+        }
     }
 
     private void ScaleAttack(int atkParamNpcId, float depth, float areaScalingTier)
