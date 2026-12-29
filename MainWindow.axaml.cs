@@ -1,3 +1,4 @@
+using System.Reflection;
 using Avalonia.Controls;
 using BB_Fog_Gate_Randomizer.AppEnvironment;
 using BB_Fog_Gate_Randomizer.DarkScript3API;
@@ -17,7 +18,11 @@ public partial class MainWindow : Window
 
         Instance = this;
 
-        Title = StringProvider.Strings.ApplicationName;
+        string version = Assembly.GetEntryAssembly()?
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
+            .InformationalVersion ?? "Unknown Version";
+
+        Title = StringProvider.Strings.ApplicationName + " v" + version;
 
         //FogGates.SetupWalkNeighbours();
         
