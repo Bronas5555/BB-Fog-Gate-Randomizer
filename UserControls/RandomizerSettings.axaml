@@ -10,7 +10,7 @@
             ColumnDefinitions="*">
                 <Grid
                     ColumnDefinitions="*, *"
-                    RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto"
+                    RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto"
                     Grid.Column="0">
                         <ComboBox
                             Name="GatesComboBox"
@@ -57,11 +57,22 @@
                             Name="ScaleBossesLabel"
                             ToolTip.Tip="If Bosss Damage / HP should be adjusted based on distance from spawn."
                             Text="Scale Bosses"></TextBlock>
+                    <CheckBox
+                        Grid.Row="3"
+                        Grid.Column="0"
+                        IsChecked="True"
+                        Name="ScaleSoulsCheckbox"></CheckBox>
+                    <TextBlock
+                        Grid.Row="3"
+                        Grid.Column="1"
+                        Name="ScaleSoulsLabel"
+                        Text="Scale BloodEchoes"
+                        ToolTip.Tip="If Dropped Blood Echoes should be adjusted based on the bosses scaling."></TextBlock>
                         <ComboBox
                             Name="ScalingDifficultyBox"
                             Margin="0 5 0 5"
                             Grid.Column="0"
-                            Grid.Row="3"
+                            Grid.Row="4"
                             SelectedIndex="1">
                             <ComboBoxItem
                                 Name="ScalingDifficultyEasy"
@@ -79,7 +90,7 @@
                         <TextBlock
                             Grid.Column="1"
                             Name="ScalingDifficultyLabel"
-                            Grid.Row="3"
+                            Grid.Row="4"
                             ToolTip.Tip="The difficulty of Scaling. Controlls the amount of Damage Bosses deal and how much HP they have."
                             VerticalAlignment="Center"
                             Text="Scaling Difficulty"></TextBlock>
@@ -88,13 +99,13 @@
                             Grid.Column="0"
                             Margin="10"
                             Name="WinConditionsHeading"
-                            Grid.Row="4"
+                            Grid.Row="5"
                             Text="--- Win Conditions ---">
                         </TextBlock>
                         <ComboBox
                             Name="WinConditionBox"
                             SelectedIndex="0"
-                            Grid.Row="5"
+                            Grid.Row="6"
                             Grid.Column="0">
                             <ComboBoxItem
                                 Name="WinConditionWetNurse"
@@ -111,7 +122,7 @@
                         </ComboBox>
                     <TextBlock
                         Name="WinConditionLabel"
-                        Grid.Row="5"
+                        Grid.Row="6"
                         Grid.Column="1"
                         ToolTip.Tip="Which Condition the player has to fulfill, in order to be able to fight the final Boss."
                         Text="Win Condition"></TextBlock>

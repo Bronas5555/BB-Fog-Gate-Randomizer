@@ -29,6 +29,7 @@ public class PresetManager
         RandomizerSettings.Instance.GatesComboBox.SelectedIndex = preset.GatePresetIndex;
         RandomizerSettings.Instance.AllowBossFightEscapeCheckBox.IsChecked = preset.AllowBossFightEscape;
         RandomizerSettings.Instance.ScaleCheckBox.IsChecked = preset.ScaleBosses;
+        RandomizerSettings.Instance.ScaleSoulsCheckbox.IsChecked = preset.ScaleBossSouls;
         RandomizerSettings.Instance.ScalingDifficultyBox.SelectedIndex = preset.ScalingDifficulty;
         RandomizerSettings.Instance.WinConditionBox.SelectedIndex =  preset.WinCondition;
         RandomizerControllBar.Instance.SeedTextBox.Text = preset.Seed.ToString();
@@ -89,6 +90,7 @@ public class PresetManager
                 RandomizerSettings.Instance.GatesComboBox.SelectedIndex,
                 RandomizerSettings.Instance.AllowBossFightEscapeCheckBox.IsChecked.Value,
                 RandomizerSettings.Instance.ScaleCheckBox.IsChecked.Value,
+                RandomizerSettings.Instance.ScaleSoulsCheckbox.IsChecked.Value,
                 RandomizerSettings.Instance.ScalingDifficultyBox.SelectedIndex,
                 RandomizerSettings.Instance.WinConditionBox.SelectedIndex,
                 seed,

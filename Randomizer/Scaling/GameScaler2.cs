@@ -22,12 +22,15 @@ public class GameScaler2
 
     private HashSet<int> _processedAttacks;
 
-    public GameScaler2(FogGate startGate = null) //TODO: Remove
+    private bool _scaleSouls;
+
+    public GameScaler2(FogGate startGate, bool scaleSouls) 
     {
         _maxTreeDepth = TreeUtil.GetDepth(startGate);
         _originalParams = new Dictionary<string, PARAM>();
         _scaledParams = new Dictionary<string, PARAM>();
         _startGate = startGate;
+        _scaleSouls = scaleSouls;
         _processedAttacks = new HashSet<int>();
         SetupParams();
     }
@@ -73,6 +76,7 @@ public class GameScaler2
                     //Scaling HP
                     _scaledParams[NPC_PARAM_PATH][npcId]["hp"].Value =
                         GetScaledHp(_originalParams[NPC_PARAM_PATH][npcId], depth, areaScalingTier);
+                    _scaledParams[NPC_PARAM_PATH][npcId]["getSoul"].Value = GetScaledSouls(npcId, depth, areaScalingTier);
                     
                     //Console.WriteLine("Scaling HP: " +  _originalParams[NPC_PARAM_PATH][npcId].Name);
 
@@ -132,6 +136,21 @@ public class GameScaler2
 
         }
 
+    }
+
+    private uint GetScaledSouls(int npcId, float depth, float areaScalingTier)
+    {
+        depth = Math.Max(0.5f, depth);
+        float progressionPercentage = depth / _maxTreeDepth;
+        float progressionTier = progressionPercentage * 19;
+        float multiplier = progressionTier / areaScalingTier;
+
+        uint originalSouls = (uint)_originalParams[NPC_PARAM_PATH][npcId]["getSoul"].Value;
+        uint newSouls = (uint)Math.Round(originalSouls * multiplier);
+        
+        Console.WriteLine($"Scaled Souls for {_originalParams[NPC_PARAM_PATH][npcId].Name} ({originalSouls} -> {newSouls}) ({multiplier})");
+
+        return newSouls;
     }
 
     private uint GetScaledHp(PARAM.Row row, float depth, float areaScalingTier)

@@ -280,7 +280,9 @@ public partial class RandomizerControllBar : UserControl
         {
             RandomizerProgressWindow.AddLogLine("Scaling Bosses");
             //GameScaler scaler = new GameScaler(randomizer.GetStartGate());
-            GameScaler2 scaler = new GameScaler2(randomizer.GetStartGate());
+            GameScaler2 scaler = new GameScaler2(
+                randomizer.GetStartGate(), 
+                RandomizerSettings.Instance.ScaleSoulsCheckbox.IsChecked.Value);
             try
             {
                 scaler.Scale();
