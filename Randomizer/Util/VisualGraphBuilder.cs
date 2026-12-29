@@ -74,14 +74,15 @@ public class VisualGraphBuilder
         string node1Requirements = RequirementSpoilerLogUtil.RequirementListToString(gate.Requirements);
         string node1Rewards = RequirementSpoilerLogUtil.RequirementListToString(gate.Rewards);
         
-        string node2Requirements = RequirementSpoilerLogUtil.RequirementListToString(gate.LinkedFogGate.Requirements);
+        //string node2Requirements = RequirementSpoilerLogUtil.RequirementListToString(gate.LinkedFogGate.Requirements);
         string node2Rewards = RequirementSpoilerLogUtil.RequirementListToString(gate.LinkedFogGate.Rewards);
         
         string node1RequirementString = node1Requirements == "" ? "" : " Requirements: " + node1Requirements;
         string node1RewardsString = node1Rewards == "" ? "" : " Rewards: " + node1Rewards;
         string seperator1 = node1RewardsString != "" || node1RequirementString != "" ? " | " : "";
         
-        string node2RequirementString = node2Requirements == "" ? "" : " Requirements: " + node2Requirements;
+        //string node2RequirementString = node2Requirements == "" ? "" : " Requirements: " + node2Requirements;
+        string node2RequirementString = "";
         string node2RewardsString = node2Rewards == "" ? "" : " Rewards: " + node2Rewards;
         string seperator2 = node2RewardsString != "" || node2RequirementString != "" ? " | " : "";
 
@@ -90,8 +91,8 @@ public class VisualGraphBuilder
 
         if (gate == FogGates.GateAfterIosefkasClinicToClinic) node1.Attr.FillColor = MsaglColor.Blue;
 
-        //if(gate.ParamBosses != null && gate.ParamBosses.Count > 0) node1.Attr.FillColor = MsaglColor.Red;
-        //if(gate.LinkedFogGate.ParamBosses != null && gate.LinkedFogGate.ParamBosses.Count > 0) node2.Attr.FillColor = MsaglColor.Red;
+        if(gate.AreaEnemyList != null && gate.AreaEnemyList.IsBossFight) node1.Attr.FillColor = MsaglColor.Red;
+        if(gate.LinkedFogGate.AreaEnemyList != null && gate.LinkedFogGate.AreaEnemyList.IsBossFight) node2.Attr.FillColor = MsaglColor.Red;
         Edge warpEdge = graph.AddEdge(gate.Name, gate.LinkedFogGate.Name);
         warpEdge.Attr.AddStyle(Style.Dashed);
 

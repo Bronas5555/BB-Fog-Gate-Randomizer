@@ -16,6 +16,6 @@ public class FishingHamletEnemyLists
     public static readonly AreaEnemyList OrphanOfKosNpcIds = new AreaEnemyList(new List<int>
     {
         454000, 454100, 454300, 455000
-    }, 19);
+    }, 19, true);
 
 }

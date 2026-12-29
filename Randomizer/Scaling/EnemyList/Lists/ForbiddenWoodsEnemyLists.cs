@@ -23,7 +23,7 @@ public class ForbiddenWoodsEnemyLists
     public static readonly AreaEnemyList ShadowsOfYharnamNpcIds = new AreaEnemyList(new List<int>
     {
         212700, 212710, 212720, 212750, 212751, 503300,
-    }, 7);
+    }, 7, true);
 
     public static readonly AreaEnemyList CaveEnemyNpcIds = new AreaEnemyList(new List<int>
     {

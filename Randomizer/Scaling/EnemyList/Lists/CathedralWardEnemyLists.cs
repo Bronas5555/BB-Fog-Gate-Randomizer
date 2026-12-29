@@ -12,10 +12,10 @@ public class CathedralWardEnemyLists
         263540, 263282, 263281, 263280, 263610, 263500, 263530, 263100, 263130, 264200, 264210, 264601,
         270120, 270100, 270142, 270102, 270112, 270100, 270122, 270152, 270161, 270121, 270142, 273101,
         273102, 273120, 273100, 504020, 514020, 750100, 273300
-    }, 4);
+    }, 4, false);
 
     public static readonly AreaEnemyList VicarAmeliaEnemyNpcIds = new AreaEnemyList(new List<int>
     {
         502000
-    }, 5);
+    }, 5, true);
 }

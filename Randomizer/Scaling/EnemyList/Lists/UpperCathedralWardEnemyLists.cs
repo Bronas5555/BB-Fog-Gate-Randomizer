@@ -13,10 +13,10 @@ public class UpperCathedralWardEnemyLists
     public static readonly AreaEnemyList CelestialEmissaryEnemyNpcIds = new AreaEnemyList(new List<int>
     {
         250080, 250081, 250082, 250172, 257100, 257101,
-    }, 12);
+    }, 12, true);
 
     public static readonly AreaEnemyList EbrietasEnemyNpcIds = new AreaEnemyList(new List<int>
     {
         251000
-    }, 14);
+    }, 14, true);
 }

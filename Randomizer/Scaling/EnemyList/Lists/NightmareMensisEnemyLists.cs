@@ -18,10 +18,10 @@ public class NightmareMensisEnemyLists
         //After (No Fog gate, so same area)
         117600, 118100, 118101, 118103, 124600, 127600,
         212620, 212610, 212600, 256600, 306000,
-    }, 15);
+    }, 15, true);
 
     public static readonly AreaEnemyList WetNurseEnemyNpcIds = new AreaEnemyList(new List<int>
     {
         551000,
-    }, 16);
+    }, 16, true);
 }

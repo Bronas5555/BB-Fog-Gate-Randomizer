@@ -19,6 +19,6 @@ public class YahargulEnemyLists
     public static readonly AreaEnemyList OneRebornEnemyNpcIds = new AreaEnemyList(new List<int>
     {
         105810, 507000, 507100, 507200,
-    }, 11);
+    }, 11, true);
 
 }

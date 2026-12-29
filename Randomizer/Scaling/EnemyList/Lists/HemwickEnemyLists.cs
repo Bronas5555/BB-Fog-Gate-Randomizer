@@ -15,7 +15,7 @@ public class HemwickEnemyLists
     public static readonly AreaEnemyList BossEnemyNpcIds = new AreaEnemyList(new List<int>
     {
         205010, 210020,
-    }, 7);
+    }, 7, true);
 
     public static readonly AreaEnemyList PreAreaEnemyNpcIds = new AreaEnemyList(new List<int>
     {

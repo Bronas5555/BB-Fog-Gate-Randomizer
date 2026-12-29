@@ -18,7 +18,7 @@ public class ResearchHallEnemyLists
     public static readonly AreaEnemyList LivingFailuresNpcIds = new AreaEnemyList(new List<int>
     {
         403000, 403010, 403020, 403030, 403050, 403100,
-    }, 17);
+    }, 17, true);
 
     public static readonly AreaEnemyList LadyMariaNpcIds = new AreaEnemyList(new List<int>
     {
@@ -28,5 +28,5 @@ public class ResearchHallEnemyLists
         105360, 118900, 256900, 256910, 404010, 404000, 404001, 404025, 404030, 404006,
         404005, 404020, 901050, 405000, 405020, 405100, 406000, 406010, 406015, 406005,
         407021, 407011, 407000, 408000,
-    }, 18);
+    }, 18, true);
 }

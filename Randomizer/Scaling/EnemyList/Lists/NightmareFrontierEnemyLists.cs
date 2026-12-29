@@ -19,5 +19,5 @@ public class NightmareFrontierEnemyLists
     public static readonly AreaEnemyList AmygdalaEnemyNpcIds = new AreaEnemyList(new List<int>
     {
         512000
-    }, 8);
+    }, 8, true);
 }

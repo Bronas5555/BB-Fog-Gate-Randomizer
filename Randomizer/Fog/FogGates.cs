@@ -117,7 +117,7 @@ public static class FogGates
     public static FogGate MPGCaveToIosefkasClinicWoods = 
         new FogGate("MPG Cave to Iosefkas Clinic, towards Woods", 2700992, 2701998, [], [Requirements.ForbiddenWoodsAccess], Maps.ForbiddenWoods, WarpEventType.FogGate, -1, ForbiddenWoodsEnemyLists.MainAreaEnemyNpcIds);
     public static FogGate MPGCaveToIosefkasClinicCave = 
-        new FogGate("MPG Cave to Iosefkas Clinic, towards Cave", 2700991, 2707998, [], [Requirements.CainhurstSummons], Maps.ForbiddenWoods, WarpEventType.FogGate, -1, ForbiddenWoodsEnemyLists.CaveEnemyNpcIds);
+        new FogGate("MPG Cave to Iosefkas Clinic, towards Cave", 2700991, 2707998, [], [Requirements.CainhurstSummons], Maps.ForbiddenWoods, WarpEventType.FogGate, -1, ForbiddenWoodsEnemyLists.CaveEnemyNpcIds.Join(CentralYharnamEnemyLists.SecretClinic));
     
     //m28_00_00_01 Yahar'gul Unseen Village (10)
     public static FogGate OneRebornArenaEntrance = new FogGate("The One Reborn Arena Entrance", 2800998, 2801802, Maps.YahargulUnseenVillage, WarpEventType.FogGateEventFlag, 12801800, YahargulEnemyLists.OneRebornEnemyNpcIds);

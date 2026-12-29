@@ -18,10 +18,10 @@ public class HuntersNightmareEnemyLists
     public static readonly AreaEnemyList LudwigNpcIds = new AreaEnemyList(new List<int>
     {
         409000, 451000, 451001
-    }, 14);
+    }, 14, true);
 
     public static readonly AreaEnemyList LaurenceNpcIds = new AreaEnemyList(new List<int>
     {
         450000
-    }, 13);
+    }, 13, true);
 }

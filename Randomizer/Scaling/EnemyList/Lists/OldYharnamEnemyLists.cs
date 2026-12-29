@@ -8,12 +8,12 @@ public class OldYharnamEnemyLists
     public static readonly AreaEnemyList BloodStarvedBeastEnemyNpcIds = new AreaEnemyList(new List<int>
     {
         209000
-    }, 7);
+    }, 7, true);
 
     public static readonly AreaEnemyList PaarlEnemyNpcIds = new AreaEnemyList(new List<int>
     {
         508000
-    }, 12);
+    }, 12, true);
 
     public static readonly AreaEnemyList StaircaseEnemyNpcIds = new AreaEnemyList(new List<int>
     {

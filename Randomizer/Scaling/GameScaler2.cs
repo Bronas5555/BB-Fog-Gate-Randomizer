@@ -55,7 +55,8 @@ public class GameScaler2
             processedGates.Add(current);
             processedGates.Add(linked);
             
-            //Console.WriteLine("Scaling " + linked.Name);
+            Console.WriteLine("---------------------------------------");
+            Console.WriteLine("Scaling " + linked.Name);
 
             if (linked.AreaEnemyList != null)
             {
@@ -148,7 +149,7 @@ public class GameScaler2
         uint originalSouls = (uint)_originalParams[NPC_PARAM_PATH][npcId]["getSoul"].Value;
         uint newSouls = (uint)Math.Round(originalSouls * multiplier);
         
-        Console.WriteLine($"Scaled Souls for {_originalParams[NPC_PARAM_PATH][npcId].Name} ({originalSouls} -> {newSouls}) ({multiplier})");
+        Console.WriteLine($"    Scaled Souls for {_originalParams[NPC_PARAM_PATH][npcId].Name} ({originalSouls} -> {newSouls}) ({multiplier})");
 
         return newSouls;
     }
@@ -165,7 +166,7 @@ public class GameScaler2
         
         int newHp = (int)Math.Round((uint)row["hp"].Value * multiplier);
         
-        Console.WriteLine($"Scaling {row.Name} ({(uint)row["hp"].Value} --> {newHp}) ({multiplier})");
+        Console.WriteLine($"    Scaling HP: {row.Name} ({(uint)row["hp"].Value} --> {newHp}) ({multiplier})");
 
         return (uint)newHp;
     }
@@ -240,7 +241,7 @@ public class GameScaler2
                 string newWeaponIdString = weaponIdBase + (newLevel * 100).ToString("0000");
                 int newWeaponId = int.Parse(newWeaponIdString);
                 
-                Console.WriteLine("Scaled Weapon for " + _originalParams[CHARA_INIT_PARAM_PATH][npcId].Name + ": " + weaponId + " --> " + newWeaponId + " (" + multiplier + ")");
+                Console.WriteLine(" Scaled Weapon for " + _originalParams[CHARA_INIT_PARAM_PATH][npcId].Name + ": " + weaponId + " --> " + newWeaponId + " (" + multiplier + ")");
 
                 _scaledParams[CHARA_INIT_PARAM_PATH][npcId][pair.Key].Value = newWeaponId;
             }
@@ -256,7 +257,8 @@ public class GameScaler2
         
         float progressionPercentage = depth / _maxTreeDepth;
         float progressionTier = progressionPercentage * 19;
-        float multiplier = MathUtil.Remap(progressionTier / areaScalingTier, 0f, 1f, 0.15f, 1);
+        float multiplier = MathUtil.Remap(progressionTier / areaScalingTier, 0f, 1f, 0f, 1);
+        multiplier *= 0.3333f;
 
         if (_originalParams[ATK_PARAM_NPC_PATH][atkParamNpcId] == null)
         {
@@ -279,11 +281,11 @@ public class GameScaler2
         _scaledParams[ATK_PARAM_NPC_PATH][atkParamNpcId]["atkFire"].Value = atkFireScaled;
         _scaledParams[ATK_PARAM_NPC_PATH][atkParamNpcId]["atkThun"].Value = atkThunScaled;
         
-        /*Console.WriteLine(
-            $"Scaled Attack {_originalParams[ATK_PARAM_NPC_PATH][atkParamNpcId].Name}: " +
+        Console.WriteLine(
+            $"    Scaled Attack {_originalParams[ATK_PARAM_NPC_PATH][atkParamNpcId].Name}: " +
             $"{atkPhys}, {atkMag}, {atkFire}, {atkThun} --> " +
             $"{atkPhysScaled}, {atkMagScaled}, " +
-            $"{atkFireScaled}, {atkThunScaled} ({multiplier})");*/
+            $"{atkFireScaled}, {atkThunScaled} ({multiplier})");
     }
 
     private List<PARAM.Row>? GetAllBehaviorRowsForNpcParamRow(PARAM.Row row)
