@@ -59,7 +59,8 @@ If your game files contain two folders `CUSAxxxxx` and `CUSAxxxxx_update` / `CUS
 
 ## Spoiler Logs
 
-Example Spoiler Log: 
+Spoiler Logs come in two versions, text based (basic text file) and graphical (svg file).
+Text based spoiler Log:
 ``` Spoiler Log
 Seed: -434454074
 └── [Go] Central Yharnam: Metal Gate after Iosefkas Clinic Clinic Side 
@@ -80,6 +81,9 @@ Seed: -434454074
         │       │                       │                   └── [Warp] Nightmare Of Mensis: Margo's Wet Nurse Arena Entrance
         ...
 ```
+Graphical Spoiler Log:
+![GraphicalSpoilerLogExample](https://github.com/Bronas5555/BB-Fog-Gate-Randomizer/blob/73adc0b9255945479773df43fdb017b003a58ec8/GitHubAssets/GraphicalSpoilerLog.png)
+
 ### Reading Spoiler Logs
 - `<Boss Name> Arena Entrance` means inside the Boss Arena at the normal Entrance
 - `<Boss Name> Entrance` means outside the Boss Arena at the normal Entrance
