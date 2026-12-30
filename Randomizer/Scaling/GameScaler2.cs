@@ -202,10 +202,10 @@ public class GameScaler2
 
         byte newVig = (byte)(vig * multiplier);
         byte newEnd = (byte)(end * multiplier);
-        byte newStr = (byte)Math.Max(str * multiplier, strMaxRequirement);
-        byte newDex = (byte)Math.Max(dex * multiplier, dexMaxRequirement);
-        byte newMag = (byte)Math.Max(mag * multiplier, magMaxRequirement);
-        byte newFai = (byte)Math.Max(fai * multiplier, faiMaxRequirement);
+        byte newStr = (byte)Math.Min(Math.Max(str * multiplier, strMaxRequirement), str);
+        byte newDex = (byte)Math.Min(Math.Max(dex * multiplier, dexMaxRequirement), dex);
+        byte newMag = (byte)Math.Min(Math.Max(mag * multiplier, magMaxRequirement), mag);
+        byte newFai = (byte)Math.Min(Math.Max(fai * multiplier, faiMaxRequirement), fai);
         
         _scaledParams[CHARA_INIT_PARAM_PATH][npcId]["baseVit"].Value = newVig;
         _scaledParams[CHARA_INIT_PARAM_PATH][npcId]["baseEnd"].Value = newEnd;
