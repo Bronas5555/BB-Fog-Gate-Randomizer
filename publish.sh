@@ -45,7 +45,8 @@ dotnet publish "$PROJECT" \
     -p:DebugSymbols=false \
     -o "$PUBLISH_DIR/linux"
     
-  
+mkdir "$PUBLISH_DIR/linux/binarys"
+mkdir "$PUBLISH_DIR/windows/binarys"
 
 # Create ZIP archives
 echo "Creating ZIP archives..."

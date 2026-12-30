@@ -4,7 +4,7 @@
         <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ApplicationManifest>app.manifest</ApplicationManifest>
-        <Version>0.2.0</Version>
+        <Version>0.2.1</Version>
         <!--Prevents git commit ids being appended to the version defined above-->
         <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     </PropertyGroup>
@@ -29,7 +29,7 @@
 
     <ItemGroup>
         <None Update="binarys\**\*">
-            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+            <CopyToOutputDirectory Condition="'$(Configuration)' != 'Release'">Always</CopyToOutputDirectory>
         </None>
         <None Update="Assets\**\*">
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
