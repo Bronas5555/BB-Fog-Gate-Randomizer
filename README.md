@@ -83,9 +83,9 @@ Seed: -434454074
 ### Reading Spoiler Logs
 - `<Boss Name> Arena Entrance` means inside the Boss Arena at the normal Entrance
 - `<Boss Name> Entrance` means outside the Boss Arena at the normal Entrance
-- `<Boss Name> Arena Exit` means inside the Boss Arena fat the Exit
+- `<Boss Name> Arena Exit` means inside the Boss Arena at the Exit
 - `<Boss Name> Exit` means outside the Boss Arena at the Exit
- - `Reward: <Reward Name>` Here an item or a game state can be obtained, which are needed for accessing dog gates elsewhere.
+ - `Reward: <Reward Name>` Here an item or a game state can be obtained, which is needed for accessing fog gates elsewhere.
  - `Requires: <Name>` Here an item or game state is needed, which can be obtained elsewhere.
  - Each fog Gate Name starts whit the Map name it is found in. Confusingly, the Lecture Building is contained within the Byrgenwerth Map File.
  - [Go] Before a Gate Name means you reach this gate by walking from another gate.
