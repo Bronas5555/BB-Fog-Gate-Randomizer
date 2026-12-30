@@ -667,6 +667,7 @@ L0:
         $InitializeEvent(0, 9350, 2);
         AwardAchievement(17);
         AwardItemLot(51001900);
+        AwardItemLot(51001901);
         SetEventFlag(3200, ON);
         SetEventFlag(9465, ON);
         StartTimeMeasurement(3200000, 22, Disabled);
