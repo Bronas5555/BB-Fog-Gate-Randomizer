@@ -60,6 +60,7 @@ If your game files contain two folders `CUSAxxxxx` and `CUSAxxxxx_update` / `CUS
 ## Spoiler Logs
 
 Spoiler Logs come in two versions, text based (basic text file) and graphical (svg file).
+
 Text based spoiler Log:
 ``` Spoiler Log
 Seed: -434454074
