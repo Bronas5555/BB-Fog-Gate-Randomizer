@@ -184,7 +184,7 @@ public class GameScaler2
         float progressionTier = progressionPercentage * 19;
         float multiplier = progressionTier / areaScalingTier;
         
-
+        
         //------------------------
         //NPC Stat Scaling
         //------------------------
@@ -200,8 +200,8 @@ public class GameScaler2
         byte mag = (byte)_originalParams[CHARA_INIT_PARAM_PATH][npcId]["baseMag"].Value;
         byte fai = (byte)_originalParams[CHARA_INIT_PARAM_PATH][npcId]["baseFai"].Value;
 
-        byte newVig = (byte)(vig * multiplier);
-        byte newEnd = (byte)(end * multiplier);
+        byte newVig = (byte)Math.Max(vig * multiplier, 1);
+        byte newEnd = (byte)Math.Max(end * multiplier, 1);
         byte newStr = (byte)Math.Min(Math.Max(str * multiplier, strMaxRequirement), str);
         byte newDex = (byte)Math.Min(Math.Max(dex * multiplier, dexMaxRequirement), dex);
         byte newMag = (byte)Math.Min(Math.Max(mag * multiplier, magMaxRequirement), mag);
