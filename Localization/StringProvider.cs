@@ -25,6 +25,7 @@ public static class StringProvider
     
     private static void EnsureLoaded()
     {
+        CheckForWriteRequest();
         if (isLoaded) return;
 
         SelectedLanguage = SettingsManager.GetLanguage();
@@ -75,5 +76,22 @@ public static class StringProvider
     public static void SetLanguage(string languageCode)
     {
         SettingsManager.SetLanguage(languageCode);
+    }
+
+    private static void CheckForWriteRequest()
+    {
+        if (AppUtil.GetCommandLineArgument(0) == "--createLangFile")
+        {
+            ApplicationStrings defaultStrings = new();
+            JsonSerializerOptions options = new JsonSerializerOptions
+            {
+                IncludeFields = true,
+                WriteIndented = true
+            };
+            string json = JsonSerializer.Serialize(defaultStrings, options);
+            string path = Path.Join("./Assets/lang/", "default.json");
+            File.WriteAllText(path, json);
+            Console.WriteLine("Default language file written to: " + path);
+        }
     }
 }

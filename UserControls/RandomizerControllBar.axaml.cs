@@ -71,6 +71,17 @@ public partial class RandomizerControllBar : UserControl
         RandomizeLabel.Text = StringProvider.Strings.RandomizeButton;
         GenerateSeedLabel.Text = StringProvider.Strings.GenerateSeedButton;
         OpenModFolderButton.Content = StringProvider.Strings.OpenGeneratedModFolderButton;
+        
+        //ToolTips
+        ToolTip.SetTip(ModLocationButton, StringProvider.Strings.ModLocationButtonToolTip);
+        ToolTip.SetTip(WinePrefixButton, StringProvider.Strings.WinePrefixButtonToolTip);
+        ToolTip.SetTip(TrackerButton, StringProvider.Strings.TrackerButtonToolTip);
+        ToolTip.SetTip(SpoilerLogsButton, StringProvider.Strings.SpoilerLogsButtonToolTip);
+        ToolTip.SetTip(SeedTextBox, StringProvider.Strings.SeedTextBoxToolTip);
+        ToolTip.SetTip(HideSeedButton, StringProvider.Strings.HideSeedButtonToolTip);
+        ToolTip.SetTip(RandomizeButton, StringProvider.Strings.RandomizeButtonToolTip);
+        ToolTip.SetTip(GenerateNewSeedButton, StringProvider.Strings.GenerateNewSeedButtonToolTip);
+        ToolTip.SetTip(OpenModFolderButton, StringProvider.Strings.OpenModFolderButtonToolTip);
     }
     
 

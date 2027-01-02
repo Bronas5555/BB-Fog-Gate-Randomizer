@@ -10,7 +10,12 @@ public partial class RandomizerSettings : UserControl
     {
         InitializeComponent();
         Instance = this;
+        
+        LoadStrings();
+    }
 
+    private void LoadStrings()
+    {
         GateSelectionAll.Content = StringProvider.Strings.GatePresetAllGates;
         GateSelectionDlcExcluded.Content = StringProvider.Strings.GatePresetAllGatesDlcExcluded;
         GatePresetLabel.Text = StringProvider.Strings.GatePresetLabel;
@@ -30,6 +35,18 @@ public partial class RandomizerSettings : UserControl
         WinConditionRequired.Content = StringProvider.Strings.WinConditionDefeatAllRequiredBosses;
         WinConditionLabel.Text = StringProvider.Strings.WinConditionLabel;
         
-        
+        //Tooltips
+        ToolTip.SetTip(GatePresetLabel, StringProvider.Strings.GatePresetLabelToolTip);
+        ToolTip.SetTip(AllowBossFightEscapeLabel, StringProvider.Strings.AllowBossFightEscapeLabelToolTip);
+        ToolTip.SetTip(ScaleBossesLabel, StringProvider.Strings.ScaleBossesLabelToolTip);
+        ToolTip.SetTip(ScaleSoulsLabel, StringProvider.Strings.ScaleSoulsLabelToolTip);
+        ToolTip.SetTip(ScalingDifficultyEasy, StringProvider.Strings.ScalingDifficultyEasyToolTip);
+        ToolTip.SetTip(ScalingDifficultyNormal, StringProvider.Strings.ScalingDifficultyNormalToolTip);
+        ToolTip.SetTip(ScalingDifficultyHard, StringProvider.Strings.ScalingDifficultyHardToolTip);
+        ToolTip.SetTip(ScalingDifficultyLabel, StringProvider.Strings.ScalingDifficultyLabelToolTip);
+        ToolTip.SetTip(WinConditionWetNurse, StringProvider.Strings.WinConditionWetNurseToolTip);
+        ToolTip.SetTip(WinConditionAllBosses, StringProvider.Strings.WinConditionAllBossesToolTip);
+        ToolTip.SetTip(WinConditionRequired, StringProvider.Strings.WinConditionRequiredToolTip);
+        ToolTip.SetTip(WinConditionLabel, StringProvider.Strings.WinConditionLabelToolTip);
     }
 }

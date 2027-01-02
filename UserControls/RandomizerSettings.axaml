@@ -55,7 +55,7 @@
                             Grid.Row="2"
                             Grid.Column="1"
                             Name="ScaleBossesLabel"
-                            ToolTip.Tip="If Bosss Damage / HP should be adjusted based on distance from spawn."
+                            ToolTip.Tip="If Enemy and Boss Damage / HP should be adjusted based on distance from spawn."
                             Text="Scale Bosses"></TextBlock>
                     <CheckBox
                         Grid.Row="3"
@@ -68,7 +68,7 @@
                         Grid.Column="1"
                         Name="ScaleSoulsLabel"
                         Text="Scale BloodEchoes"
-                        ToolTip.Tip="If Dropped Blood Echoes should be adjusted based on the bosses scaling."></TextBlock>
+                        ToolTip.Tip="If Dropped Blood Echoes should be adjusted based on the enemies / bosses scaling."></TextBlock>
                         <ComboBox
                             Name="ScalingDifficultyBox"
                             Margin="0 5 0 5"
