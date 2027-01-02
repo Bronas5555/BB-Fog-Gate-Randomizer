@@ -10,7 +10,7 @@ public class SpoilerLogBuilder
 {
     private static HashSet<FogGate> printedGates;
     
-    public static string CreateSpoilerLogString(FogRandomizer randomizer, int startSeed)
+    public static string CreateSpoilerLogString(FogRandomizer2 randomizer, int startSeed)
     {
         printedGates = new HashSet<FogGate>();
         var sb = new StringBuilder();

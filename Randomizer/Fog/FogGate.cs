@@ -25,6 +25,10 @@ public class FogGate
     //Randomized Warp Destination
     public FogGate? LinkedFogGate;
 
+    //Used during Randomization. Contains all requirements, which are needed to access this gate
+    //Used to not put requirements after where they are needed
+    public List<Requirement> PathRequirements = new();
+
     public FogGate(
         string name, 
         int spawnPointEntityId, 

@@ -1,7 +1,4 @@
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
-using System.Transactions;
 
 namespace BB_Fog_Gate_Randomizer.Randomizer.Fog;
 
@@ -9,25 +6,22 @@ public class PlayerSimulation
 {
     public static bool IsValid(FogGate startGate)
     {
-        return 
-            ValidateNode(startGate, startGate, new HashSet<FogGate>());
+        return CheckGate(startGate, startGate);
     }
 
-    private static bool ValidateNode(FogGate node, FogGate root, HashSet<FogGate> visited)
+    private static bool CheckGate(FogGate currentGate, FogGate startGate)
     {
-        if (!visited.Add(node)) return true;
-        
-        foreach (var requirement in node.Requirements)
+        foreach (var requirement in currentGate.Requirements)
         {
-            if (!ExistsProviderOutsideSubtree(root, node, requirement, new HashSet<FogGate>()))
+            if (!ExistsProviderOutsideSubtree([currentGate], startGate, requirement))
             {
                 return false;
             }
         }
 
-        foreach (var child in GetChildren(node))
+        foreach (var neighbour in currentGate.WalkNeighbours)
         {
-            if (!ValidateNode(child, root, visited))
+            if (!IsValid(neighbour))
             {
                 return false;
             }
@@ -36,36 +30,44 @@ public class PlayerSimulation
         return true;
     }
 
-    private static bool ExistsProviderOutsideSubtree(
-        FogGate current,
-        FogGate excluded,
-        Requirement requirement,
-        HashSet<FogGate> visited)
+    private static bool ExistsProviderOutsideSubtree(List<FogGate> excludedGates, FogGate startGate, Requirement requirement)
     {
-
-        if (!visited.Add(current)) return false;
+        PlayerState playerState = new PlayerState();
         
-        // Do not look inside the node that has the requirement.
-        if (ReferenceEquals(current, excluded))
-            return false;
+        Queue<FogGate> queue = new Queue<FogGate>();
+        queue.Enqueue(startGate);
+        playerState.Collect(startGate.Rewards);
 
-        if (current.Rewards.Contains(requirement))
-            return true;
-
-        foreach (var child in GetChildren(current))
+        while (queue.Count > 0)
         {
-            if (ExistsProviderOutsideSubtree(child, excluded, requirement, visited))
-                return true;
+            if (requirement.IsMet(playerState)) return true;
+            
+            FogGate current = queue.Dequeue();
+            FogGate linked = current.LinkedFogGate;
+            
+            playerState.Collect(linked.Rewards);
+
+            foreach (var neighbour in linked.WalkNeighbours)
+            {
+                if (neighbour.IsAccessible(playerState))
+                {
+                    queue.Enqueue(neighbour);
+                }
+                else
+                {
+                    foreach (var aRequirement in neighbour.Requirements)
+                    {
+                        excludedGates.Add(neighbour);
+                        if (!ExistsProviderOutsideSubtree(excludedGates, startGate, aRequirement))
+                        {
+                            return false;
+                        }
+                    }
+                    
+                }
+            }
         }
 
         return false;
-    }
-    private static IEnumerable<FogGate> GetChildren(FogGate node)
-    {
-        if (node.LinkedFogGate == null)
-            yield break;
-
-        foreach (var child in node.LinkedFogGate.WalkNeighbours)
-            yield return child;
     }
 }

@@ -104,6 +104,11 @@ public class FogRandomizer
                             _unusedGates.Remove(neighbour);
                         }
                     }
+                    else
+                    {
+                        Console.WriteLine("[ERROR] Randomizer tried impossible."); //TODO actually look at open dependencies and how to solve them
+                        break;
+                    }
                }
            }
         }

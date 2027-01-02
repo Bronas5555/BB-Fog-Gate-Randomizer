@@ -251,18 +251,13 @@ public partial class RandomizerControllBar : UserControl
         }
         FogGates.SetupWalkNeighbours(RandomizerSettings.Instance.GatesComboBox.SelectedIndex);
         
-        FogRandomizer? randomizer = new FogRandomizer(
+        FogRandomizer2? randomizer = new FogRandomizer2(
             int.Parse(SeedTextBox.Text),
             gates,
             FogGates.GateAfterIosefkasClinicToClinic); //TODO: Implement different gate presets' start gates
         
-        randomizer = RandomizeEnsureCompletability(randomizer);
-        
-        if(randomizer == null)
-        {
-            Console.WriteLine("Randomizer failed");
-            return;
-        }
+        //randomizer = RandomizeEnsureCompletability(randomizer);
+        int unusedGates = randomizer.Randomize();
         
         RandomizerProgressWindow.AddLogLine("Writing Events");
         randomizer.WriteToEmevd();
@@ -320,30 +315,33 @@ public partial class RandomizerControllBar : UserControl
         RandomizerProgressWindow.AllowContinue(true);
         
         Console.WriteLine(PlayerSimulation.IsValid(FogGates.GateAfterIosefkasClinicToClinic));
+        Console.WriteLine("Unused Gates: " + unusedGates);
     }
 
-    private FogRandomizer? RandomizeEnsureCompletability(FogRandomizer startRandomizer)
+    private FogRandomizer2? RandomizeEnsureCompletability(FogRandomizer2 startRandomizer)
     {
-        FogRandomizer currentRando =  startRandomizer;
+        FogRandomizer2 currentRando =  startRandomizer;
         int j = 0;
         for (int i = 0; i < 1024; i++)
         {
             Console.WriteLine("[Randomizer] Randomizing Try: " + i);
-            if (currentRando.Randomize() == 0)
+            int unusedGateCount = currentRando.Randomize();
+            if (unusedGateCount == 0)
             {
                 j = i;
                 break;
             }
             Random rnd = new Random(currentRando.GetSeed());
-            currentRando = new FogRandomizer(
+            currentRando = new FogRandomizer2(
                 rnd.Next(int.MinValue, int.MaxValue), 
                 currentRando.GetGates(),
                 currentRando.GetStartGate());
+            Console.WriteLine("[Randomizer] Randomization failed. " + unusedGateCount + " unused gates");
             Console.WriteLine("[Randomizer] New Try with Seed: " + currentRando.GetSeed());
             if(i == 1023)
             {
                 Console.WriteLine("Failure");
-                return null;
+                //return null;
             }
         }
         Console.WriteLine("Randomized Completable with " + j + " trys");

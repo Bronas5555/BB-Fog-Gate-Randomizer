@@ -33,6 +33,21 @@ public class PlayerState
         }
     }
 
+    public void UnCollect(List<Requirement> requirements)
+    {
+        foreach (var item in requirements)
+        {
+            switch (item.Type)
+            {
+                case RequirementType.Item : Items.Remove(item.Item); break;
+                case RequirementType.BossDefeated : DefeatedBosses.Remove(item.Value); break;
+                case RequirementType.WorldState : WorldStates.Remove(item.Value); break;
+            }
+            UnCollect(item.AdditionalRequirements);
+            
+        }
+    }
+
     public PlayerState Clone()
     {
         return new PlayerState(this);
