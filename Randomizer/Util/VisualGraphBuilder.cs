@@ -90,8 +90,8 @@ public class VisualGraphBuilder
         string node1RewardsString = node1Rewards == "" ? "" : " Rewards: " + node1Rewards;
         string seperator1 = node1RewardsString != "" || node1RequirementString != "" ? " | " : "";
         
-        string node2RequirementString = node2Requirements == "" ? "" : " Requirements: " + node2Requirements;
-        //string node2RequirementString = "";
+        //string node2RequirementString = node2Requirements == "" ? "" : " Requirements: " + node2Requirements;
+        string node2RequirementString = "";
         string node2RewardsString = node2Rewards == "" ? "" : " Rewards: " + node2Rewards;
         string seperator2 = node2RewardsString != "" || node2RequirementString != "" ? " | " : "";
 
